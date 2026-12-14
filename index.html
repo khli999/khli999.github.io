@@ -1,1383 +1,920 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حكاية ووعي — ستوديو القصص والعبر والسيناريوهات</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
-            tajawal: ['Tajawal', 'Cairo', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <title>BOUDRAA Khalid — Portfolio Ingénierie de la Métrologie &amp; Qualité Automobile</title>
   <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #1e293b;
+      --surface-light: #ffffff;
+      --page-bg: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0284c7;
+      --cyan: #38bdf8;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Tahoma, Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .glass-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0f172a 100%);
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 12px 20px;
     }
-    .tab-btn-active {
-      background-color: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .mode-card-active {
-      border-color: #d97706;
-      background-color: #fffbeb;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      text-decoration: none;
     }
-    .ltr-text {
-      direction: ltr;
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #38bdf8; }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--cyan); color: #0f172a; }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 58%, #090d16 100%);
+      color: #fff;
+      padding: 58px 20px 64px;
+      border-bottom: 4px solid var(--cyan);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 150, 105, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #2563eb; color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.16); }
+
+    /* Hero Stats Panel */
+    .hero-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .stat-lbl { font-size: 0.74rem; color: #94a3b8; margin-top: 4px; font-weight: 600; }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 42px 20px;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+      max-width: 720px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
+      border-color: #93c5fd;
+    }
+    .project-banner {
+      padding: 16px 20px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner-metro { background: linear-gradient(135deg, #0f172a, #0369a1); }
+    .banner-msa { background: linear-gradient(135deg, #1e1b4b, #4338ca); }
+    .banner-aql { background: linear-gradient(135deg, #0f172a, #1d4ed8); }
+    .banner-lbe { background: linear-gradient(135deg, #064e3b, #059669); }
+
+    .project-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.6);
+      color: #d1fae5;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .project-desc {
+      font-size: 0.87rem;
+      color: #475569;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .project-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: #334155;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .project-features li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-launch {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .btn-launch:hover { background: var(--primary); }
+
+    /* Mindset & Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .skill-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .skill-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Problem Hunter Banner */
+    .mindset-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .mindset-box { grid-template-columns: 1fr; } }
+    .mindset-box h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: #7dd3fc; }
+    .mindset-box p { font-size: 0.9rem; color: #e2e8f0; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-light { background: #e2e8f0; color: #0f172a; }
+    .btn-light:hover { background: #cbd5e1; }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media print {
+      .navbar, .no-print { display: none !important; }
+      .hero { padding: 24px; }
+      body { background: #fff; }
+      .project-card, .skill-card { break-inside: avoid; box-shadow: none; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="glass-header text-white border-b-4 border-amber-500 sticky top-0 z-40 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25 shrink-0">
-          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-          </svg>
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <span class="nav-avatar">BK</span>
+        <span>BOUDRAA KHALID</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects" data-i18n="navProjects">Applications Live</a>
+        <a href="#skills" data-i18n="navSkills">Compétences &amp; Normes</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" id="btnLang_fr" type="button" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" id="btnLang_en" type="button" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btnLang_ar" type="button" onclick="setLang('ar')">العربية</button>
         </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-tight">حكاية ووعي</h1>
-          <p class="text-xs text-amber-300 font-medium">ستوديو القصص والعبر وسيناريوهات «ماذا لو...»</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="statusPill">Disponible — Stage PFE / Opportunité Industrie Automobile (Qualité &amp; Métrologie)</span>
+        </div>
+        <h1>BOUDRAA Khalid</h1>
+        <div class="hero-role" data-i18n="heroRole">Master 2 — Ingénierie de la Métrologie et de la Qualité • Orienté Secteur Automobile</div>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Passionné par la qualité industrielle, la métrologie et la digitalisation des processus terrain. J'applique une approche « Problem Hunter » pour transformer les irritants quotidiens des ateliers et laboratoires en outils numériques conformes aux standards IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012 et ISO/IEC 17025.
+        </p>
+        <div class="hero-actions no-print">
+          <a class="btn btn-primary" href="#projects" data-i18n="btnExplore">Découvrir mes 4 Outils Live</a>
+          <a class="btn btn-outline-light" href="https://github.com/khli999" target="_blank" rel="noopener">GitHub (@khli999)</a>
+          <button class="btn btn-outline-light" type="button" onclick="window.print()" data-i18n="btnPrint">Exporter / Imprimer</button>
         </div>
       </div>
 
-      <!-- Engine Status & Navigation -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <button id="engineBadgeBtn" onclick="openSettingsModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer bg-slate-800/90 border-slate-600 text-slate-200 hover:border-amber-400">
-          <span id="engineDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span id="engineLabel">الوضع المحلي المجاني</span>
-          <span class="text-amber-400">⚙️</span>
-        </button>
-
-        <button onclick="switchMainView('studio')" id="navStudioBtn" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
-          الستوديو
-        </button>
-
-        <button onclick="switchMainView('library')" id="navLibraryBtn" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5">
-          <span>مكتبتي المحفوظة</span>
-          <span id="libraryCountBadge" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">0</span>
-        </button>
+      <div class="hero-card">
+        <div class="hero-card-title" data-i18n="heroCardTitle">Profil Technique &amp; Impact Digital</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-lbl" data-i18n="stat1">Applications Web Déployées</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">IATF</div>
+            <div class="stat-lbl" data-i18n="stat2">Core Tools &amp; ISO 10012 / 17025</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-lbl" data-i18n="stat3">Langues (FR / EN / AR)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl" data-i18n="stat4">Orienté Terrain &amp; Audit</div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- ==================== VIEW 1: STUDIO ==================== -->
-    <div id="viewStudio" class="space-y-6">
-
-      <!-- Mode Selector + Controls Card -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">1. اختر نوع المحتوى وإعدادات السكريبت</h2>
-            <p class="text-xs sm:text-sm text-slate-500">صمّم قصة معاصرة مؤثرة أو سيناريو مقارنة «ماذا لو...» جاهزاً للتسجيل والمونتاج</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openSettingsModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-              <span>⚙️</span>
-              <span>إعدادات Groq AI</span>
-            </button>
-            <button onclick="triggerRandomInspiration()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
-              <span>✨</span>
-              <span>فكرة عشوائية ملهمة</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Two Content Modes -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button type="button" id="modeBtn_story" onclick="selectMode('story')" class="mode-card-active text-right p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-xl shrink-0">📖</div>
-            <div>
-              <div class="font-extrabold text-slate-900 text-sm sm:text-base">قصص وعبر بزاوية معاصرة</div>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">سرد قصة تاريخية أو سيرة أو تجربة حياتية مؤثرة ثم استخراج درس واحد واضح قابل للتطبيق اليوم.</p>
-            </div>
-          </button>
-
-          <button type="button" id="modeBtn_whatif" onclick="selectMode('whatif')" class="text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 transition-all flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-slate-200/80 text-slate-700 flex items-center justify-center text-xl shrink-0">⚖️</div>
-            <div>
-              <div class="font-extrabold text-slate-900 text-sm sm:text-base">سيناريوهات «ماذا لو...»</div>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">عرض موقف يومي متكرر ومقارنة حية بين رد الفعل العشوائي المندفع ورد الفعل المتزن الواعي.</p>
-            </div>
-          </button>
-        </div>
-
-        <!-- Mode 1 Controls -->
-        <div id="controlsStory" class="space-y-4 pt-1">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">نوع القصة</label>
-              <select id="storySource" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="تاريخية">قصة تاريخية</option>
-                <option value="سيرة ملهمة">سيرة شخصية ملهمة</option>
-                <option value="تجربة حياتية">تجربة حياتية معاصرة</option>
-                <option value="حكمة رمزية">حكمة رمزية هادفة</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">مجال الإسقاط والدرس</label>
-              <select id="storyDomain" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="العمل">العمل والمهنة</option>
-                <option value="الأسرة">الأسرة والعلاقات</option>
-                <option value="النفس">النفس والهدوء الداخلي</option>
-                <option value="القيادة والمسؤولية">القيادة والمسؤولية</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">اللهجة والأسلوب</label>
-              <select id="storyLang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="العربية الفصحى المعاصرة">العربية الفصحى المعاصرة</option>
-                <option value="الدارجة المغربية الراقية">الدارجة المغربية الراقية</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">المدة المستهدفة</label>
-              <select id="storyTargetDuration" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="60 ثانية">60 ثانية (Short / Reel)</option>
-                <option value="دقيقتان" selected>دقيقتان (متوسط ومؤثر)</option>
-                <option value="3 دقائق">3 دقائق (سرد مفصّل)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Quick-pick Topic Chips -->
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-slate-500">مواضيع مقترحة سريعة:</span>
-              <button type="button" onclick="pickStoryTopic('ضغط العمل')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">ضغط العمل</button>
-              <button type="button" onclick="pickStoryTopic('الصبر والتخطيط')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">الصبر والتخطيط</button>
-              <button type="button" onclick="pickStoryTopic('العلاقات والخذلان')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">العلاقات والخذلان</button>
-              <button type="button" onclick="pickStoryTopic('القيادة والمسؤولية')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">القيادة والمسؤولية</button>
-              <button type="button" onclick="pickStoryTopic('إدارة الوقت')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">إدارة الوقت</button>
-              <button type="button" onclick="pickStoryTopic('الثقة بالنفس')" class="px-3 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 text-xs font-bold transition">الثقة بالنفس</button>
-            </div>
-            <input id="storyCustomTopic" type="text" placeholder="اكتب موضوع القصة أو الفكرة التي تريدها (مثال: الصبر على البدايات، الهدوء وقت الأزمات...)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-amber-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <!-- Mode 2 Controls -->
-        <div id="controlsWhatIf" class="hidden space-y-4 pt-1">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">الموقف اليومي المتكرر</label>
-              <select id="whatIfSituation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="خلاف بسيط">خلاف بسيط يتصاعد</option>
-                <option value="ضغط عمل">ضغط عمل ومدير متوتر</option>
-                <option value="خذلان من شخص">خذلان من شخص قريب</option>
-                <option value="نقد جارح">نقد جارح أمام الآخرين</option>
-                <option value="تسويف وتأجيل">تسويف وتأجيل المهام المهمة</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">المجال المستهدف</label>
-              <select id="whatIfDomain" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="العمل">العمل والمهنة</option>
-                <option value="الأسرة">الأسرة والعلاقات</option>
-                <option value="النفس">النفس والهدوء</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">اللهجة والأسلوب</label>
-              <select id="whatIfLang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="العربية الفصحى المعاصرة">العربية الفصحى المعاصرة</option>
-                <option value="الدارجة المغربية الراقية">الدارجة المغربية الراقية</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1.5">المدة المستهدفة</label>
-              <select id="whatIfTargetDuration" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold focus:bg-white focus:border-amber-500 focus:outline-none">
-                <option value="60 ثانية">60 ثانية (Short / Reel)</option>
-                <option value="دقيقتان" selected>دقيقتان (مقارنة متكاملة)</option>
-                <option value="3 دقائق">3 دقائق (تحليل عميق)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">تفاصيل إضافية للموقف (اختياري)</label>
-            <input id="whatIfCustomDesc" type="text" placeholder="مثال: زميل أخذ مجهودي ونسبه لنفسه في اجتماع، أو رسالة مستفزة وصلتني في وقت متأخر..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:bg-white focus:border-amber-500 focus:outline-none" />
-          </div>
-        </div>
-
-        <!-- Generate Action Bar -->
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-          <div id="fallbackPromptBox" class="hidden items-center gap-2 bg-rose-50 border border-rose-200 text-rose-800 px-3.5 py-2 rounded-xl text-xs font-bold">
-            <span id="fallbackErrorMsg">تعذر التوليد عبر AI.</span>
-            <button type="button" onclick="generateOfflineFallbackNow()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold transition">توليد محلي فوري</button>
-          </div>
-
-          <div class="text-xs text-slate-500 flex items-center gap-1.5">
-            <span>💡</span>
-            <span>عدّل المشاهد والمدد والبرومبتات بحرية، ثم صدّر ملف المونتاج (.json) لموقع الفيديو.</span>
-          </div>
-
-          <button id="generateBtn" onclick="handleGenerate()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition">
-            <span id="generateBtnIcon">🎬</span>
-            <span id="generateBtnText">توليد السكريبت والمشاهد الآن</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- ==================== OUTPUT SECTION ==================== -->
-      <section id="outputSection" class="space-y-5">
-
-        <!-- Export & Action Toolbar -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-extrabold">جاهز للإنتاج</span>
-            <span id="outEngineUsed" class="text-xs font-semibold text-slate-500">محرك محلي فوري</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="saveCurrentToLibrary()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
-              <span>💾</span><span>حفظ في مكتبتي</span>
-            </button>
-            <button onclick="copyFullScript()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition">
-              <span>📋</span><span>نسخ السكريبت الكامل</span>
-            </button>
-            <button onclick="downloadTxt()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 transition">
-              <span>📄</span><span>تحميل نص (.txt)</span>
-            </button>
-            <button onclick="downloadVideoJson()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
-              <span>🎞️</span><span>تصدير للمونتاج (.json)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Summary Header Card -->
-        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span id="outModeBadge" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">قصص وعبر بزاوية معاصرة</span>
-              <span id="outDialectBadge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">العربية الفصحى المعاصرة</span>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-slate-300 font-semibold">
-              <span>⏱️ المدة التقديرية: <strong id="outDuration" class="text-white">2:00 دقيقة</strong></span>
-              <span>📝 الكلمات: <strong id="outWordCount" class="text-white">0</strong></span>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-400 mb-1">عنوان الحلقة / الفيديو (قابل للتعديل)</label>
-            <input id="outTitle" type="text" oninput="syncTitleEdit()" class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2.5 text-lg sm:text-xl font-black text-white focus:outline-none focus:border-amber-400" />
-          </div>
-
-          <div class="bg-amber-500/10 border border-amber-400/30 rounded-xl p-4">
-            <label class="block text-xs font-extrabold text-amber-400 mb-1">⚡ الخطاف (Hook — أول 5 ثوانٍ لجذب الانتباه — قابل للتعديل)</label>
-            <textarea id="outHookInput" rows="2" oninput="syncHookEdit()" class="w-full bg-transparent text-sm sm:text-base text-amber-50 font-semibold leading-relaxed focus:outline-none resize-none"></textarea>
-          </div>
-        </div>
-
-        <!-- Mode 2 Side-by-Side Comparison Card -->
-        <div id="comparisonBox" class="hidden grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 space-y-2.5">
-            <div class="flex items-center gap-2 text-rose-800 font-extrabold text-sm sm:text-base">
-              <span>🔥</span>
-              <span>رد الفعل العشوائي المندفع</span>
-            </div>
-            <p id="compImpulsiveAction" class="text-sm text-rose-950 leading-relaxed font-medium"></p>
-            <div class="pt-2 border-t border-rose-200/80 text-xs text-rose-800">
-              <strong>التكلفة والنتيجة:</strong> <span id="compImpulsiveCost"></span>
-            </div>
-          </div>
-
-          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 space-y-2.5">
-            <div class="flex items-center gap-2 text-emerald-800 font-extrabold text-sm sm:text-base">
-              <span>🌿</span>
-              <span>رد الفعل المتزن الواعي</span>
-            </div>
-            <p id="compConsciousAction" class="text-sm text-emerald-950 leading-relaxed font-medium"></p>
-            <div class="pt-2 border-t border-emerald-200/80 text-xs text-emerald-800">
-              <strong>الخطوة العملية والنتيجة:</strong> <span id="compConsciousResult"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Practical Real-World Lesson Card (Always Visible) -->
-        <div class="bg-gradient-to-l from-amber-50 via-white to-emerald-50/40 rounded-2xl border-2 border-amber-200/80 p-5 shadow-sm grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
-          <div class="lg:col-span-2 space-y-1.5">
-            <div class="flex items-center gap-2 text-xs font-extrabold text-amber-800">
-              <span>🎯</span>
-              <span>الدرس العملي القابل للتطبيق اليوم (في العمل / الأسرة / النفس)</span>
-            </div>
-            <p id="outLessonCardText" class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed"></p>
-          </div>
-          <div class="bg-white/90 rounded-xl border border-slate-200 p-3.5 space-y-1">
-            <div class="text-[11px] font-extrabold text-slate-500">💬 سؤال التفاعل للجمهور</div>
-            <p id="outQuestionCardText" class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed"></p>
-          </div>
-        </div>
-
-        <!-- Tabbed Output Area -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2">
-            <button id="outTab_voiceover" onclick="switchOutputTab('voiceover')" class="tab-btn-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              🎙️ النص الكامل للتعليق الصوتي (Voiceover)
-            </button>
-            <button id="outTab_storyboard" onclick="switchOutputTab('storyboard')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-200/70 transition">
-              🖼️ المشاهد المقترحة للمونتاج وبرومبتات الصور (<span id="sceneCountBadge">5</span>)
-            </button>
-          </div>
-
-          <!-- Tab 1: Voiceover -->
-          <div id="outPanel_voiceover" class="p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs text-slate-500">عدّل النص بحرية؛ يتم تحديث عدد الكلمات والمدة التقديرية تلقائياً:</p>
-              <button onclick="copyVoiceover()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                📋 نسخ النص الصوتي
-              </button>
-            </div>
-            <textarea id="outVoiceoverText" rows="10" oninput="syncVoiceoverEdit()" class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50/70 text-sm sm:text-base leading-8 text-slate-800 focus:bg-white focus:border-amber-500 focus:outline-none"></textarea>
-          </div>
-
-          <!-- Tab 2: Storyboard -->
-          <div id="outPanel_storyboard" class="hidden p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs text-slate-500">كل مشهد يتضمن المدة بالثواني، نص الترجمة على الشاشة (Subtitle)، وبرومبت الصور الإنجليزي الجاهز للنسخ.</p>
-              <button onclick="downloadVideoJson()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition">
-                🎞️ تصدير للمونتاج (.json)
-              </button>
-            </div>
-            <div id="storyboardList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ==================== VIEW 2: SAVED LIBRARY ==================== -->
-    <div id="viewLibrary" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-extrabold text-slate-900">📚 مكتبتي المحفوظة</h2>
-          <p class="text-xs text-slate-500">جميع القصص والسيناريوهات المحفوظة في متصفحك مع إمكانية إعادة فتحها أو تصديرها للمونتاج</p>
-        </div>
-        <button onclick="switchMainView('studio')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold transition">
-          + إنشاء سكريبت جديد
-        </button>
-      </div>
-      <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </div>
-
-  </main>
-
-  <!-- ==================== SETTINGS MODAL (GROQ API + AUTO MODEL DISCOVERY) ==================== -->
-  <div id="settingsModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-slate-900 text-white border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-amber-400 text-lg">⚡</span>
-          <h3 class="text-base font-extrabold text-white">إعدادات محرك Groq AI (تحديث تلقائي للنماذج)</h3>
-        </div>
-        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white font-bold text-lg px-2">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-300 leading-relaxed">
-        يعمل التطبيق <strong>فوراً بدون مفتاح</strong> عبر المكتبة المحلية. ولتفعيل الذكاء الاصطناعي المجاني من Groq، أنشئ مفتاحاً من
-        <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline font-bold hover:text-amber-300">console.groq.com/keys</a>
-        (يبدأ بـ <span class="ltr-text text-amber-300">gsk_</span>) ثم اضغط <strong>«اختبار الاتصال وتحديث النماذج»</strong> لجلب النماذج النشطة في حسابك تلقائياً وتجنب خطأ 404.
+  <!-- Projects Section -->
+  <section class="container" id="projects">
+    <div class="section-head">
+      <div class="section-kicker" data-i18n="secProjKicker">Portfolio Industriel Interactif</div>
+      <h2 class="section-title" data-i18n="secProjTitle">Mes 4 Solutions Digitales — Qualité &amp; Métrologie</h2>
+      <p class="section-sub" data-i18n="secProjSub">
+        Chaque application est fonctionnelle en ligne, conçue pour éliminer les erreurs de calcul manuel, accélérer les décisions terrain et garantir la conformité lors des audits.
       </p>
+    </div>
 
-      <div class="space-y-3">
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer">
-          <span class="text-sm font-bold text-slate-100">تفعيل وضع الذكاء الاصطناعي (Groq AI)</span>
-          <input id="aiModeToggle" type="checkbox" class="w-5 h-5 accent-amber-500" />
-        </label>
+    <div class="projects-grid">
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">مفتاح Groq API Key</label>
-          <input id="groqApiKeyInput" type="password" placeholder="gsk_..." class="ltr-text w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-amber-200 text-sm focus:border-amber-500 focus:outline-none" />
+      <!-- Project 1: MSA Gage R&R Analyzer Pro -->
+      <article class="project-card">
+        <div class="project-banner banner-msa">
+          <span class="project-num">APP 01 • AIAG MSA</span>
+          <span class="live-badge">● LIVE DEMO</span>
         </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="block text-xs font-bold text-slate-300">النموذج النشط (Model)</label>
-            <span id="modelsCountHint" class="text-[11px] text-amber-300 font-bold"></span>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p1Title">MSA Gage R&amp;R Analyzer Pro</h3>
+          <p class="project-desc" data-i18n="p1Desc">
+            Plateforme d'analyse de capabilité des systèmes de mesure (Répétabilité &amp; Reproductibilité) selon le référentiel AIAG MSA 4ème édition, indispensable pour les qualifications PPAP / IATF 16949.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">IATF 16949</span>
+            <span class="tag">AIAG MSA 4th Ed.</span>
+            <span class="tag">Gage R&amp;R</span>
+            <span class="tag">ndc / %GRR</span>
           </div>
-          <select id="groqModelSelect" class="ltr-text w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-100 text-sm focus:border-amber-500 focus:outline-none">
-            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
-            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
-            <option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>
-            <option value="qwen/qwen3-32b">qwen/qwen3-32b</option>
-          </select>
+          <ul class="project-features">
+            <li data-i18n="p1f1">Calcul automatique EV, AV, GRR, %Tolerance et ndc</li>
+            <li data-i18n="p1f2">Graphiques de contrôle et diagnostic d'acceptabilité</li>
+            <li data-i18n="p1f3">Interface multilingue et rapport prêt pour validation qualité</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://msa-analyzer-pro.netlify.app/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
         </div>
+      </article>
 
-        <div class="space-y-2 pt-1">
-          <button id="testGroqBtn" type="button" onclick="testAndRefreshGroqModels()" class="w-full px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition shadow-md">
-            <span>🔌</span>
-            <span>اختبار الاتصال وتحديث النماذج</span>
-          </button>
-          <div id="groqTestResult" class="hidden p-3 rounded-xl text-xs font-bold leading-relaxed"></div>
+      <!-- Project 2: QualiFlow AQL & 8D -->
+      <article class="project-card">
+        <div class="project-banner banner-aql">
+          <span class="project-num">APP 02 • QUALITÉ AUTO</span>
+          <span class="live-badge">● LIVE DEMO</span>
         </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p2Title">QualiFlow — Contrôle AQL &amp; Résolution 8D</h3>
+          <p class="project-desc" data-i18n="p2Desc">
+            Système intégré reliant le contrôle par échantillonnage (ISO 2859-1) au workflow de résolution de problèmes 8D (IATF 16949 § 10.2.3) : un lot rejeté génère automatiquement son rapport 8D.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO 2859-1</span>
+            <span class="tag">IATF 16949 §10.2.3</span>
+            <span class="tag">8D / Ishikawa 5M</span>
+            <span class="tag">Dual 5 Whys</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p2f1">Tables ISO 2859-1 exactes (règle des flèches + AQL 0 critique)</li>
+            <li data-i18n="p2f2">Diagramme d'Ishikawa SVG dynamique + 5 Pourquoi (Occ. / Non-Dét.)</li>
+            <li data-i18n="p2f3">Tableau de bord KPIs (PPM, Pareto 80/20) &amp; export Excel/PDF</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/qualiflow-aql-8d/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3: MetroFlow Parc Métrologique & EMT -->
+      <article class="project-card">
+        <div class="project-banner banner-metro">
+          <span class="project-num">APP 03 • MÉTROLOGIE</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p3Title">MetroFlow — Parc Métrologique &amp; EMT</h3>
+          <p class="project-desc" data-i18n="p3Desc">
+            Gestion complète du parc d'équipements de mesure (ISO 10012), déclaration de conformité avec incertitude (ISO 14253-1 / ILAC-G8) et optimisation des périodicités d'étalonnage via OPPERET.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO 10012</span>
+            <span class="tag">ISO 14253-1 / GUM</span>
+            <span class="tag">OPPERET FD X 07-014</span>
+            <span class="tag">TUR / EMT</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p3f1">Alertes d'échéance, plan de charge 12 mois &amp; Fiches de Vie</li>
+            <li data-i18n="p3f2">Vérification |E| + U ≤ EMT, ratio TUR et graphique SVG</li>
+            <li data-i18n="p3f3">Calculateur OPPERET (8 critères) avec justification d'audit</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/MetroFlow-Parc-M-trologique-EMT/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4: LBE Supplier Evaluation Dashboard -->
+      <article class="project-card">
+        <div class="project-banner banner-lbe">
+          <span class="project-num">APP 04 • ISO/IEC 17025</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p4Title">LBE — Tableau de Bord Évaluation Fournisseurs</h3>
+          <p class="project-desc" data-i18n="p4Desc">
+            Outil de pilotage et de notation multi-critères des prestataires et fournisseurs d'un laboratoire (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) avec classement automatique A/B/C et fiches individuelles.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO/IEC 17025</span>
+            <span class="tag">Scoring A/B/C</span>
+            <span class="tag">Pareto 80/20</span>
+            <span class="tag">Import/Export Excel</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p4f1">Scoring pondéré (Conformité, OTD, CoA/FDS, Réclamations)</li>
+            <li data-i18n="p4f2">4 graphiques interactifs + fiches fournisseurs individuelles</li>
+            <li data-i18n="p4f3">Suivi des réceptions, non-conformités et rapport PDF d'audit</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/my-new-site/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Problem Hunter Mindset -->
+  <section class="container" style="padding-top:0;">
+    <div class="mindset-box">
+      <div>
+        <h3 data-i18n="mindTitle">Approche « Problem Hunter » &amp; Digitalisation Terrain</h3>
+        <p data-i18n="mindDesc">
+          Plutôt que d'attendre l'incident client ou la non-conformité d'audit, j'observe les frictions réelles sur le Gemba (tableaux papier AQL, fichiers Excel dispersés, suivi manuel des étalonnages) pour concevoir des outils simples, fiables et immédiatement exploitables par les techniciens et ingénieurs.
+        </p>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
-        <button onclick="clearApiKey()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">مسح المفتاح</button>
-        <div class="flex gap-2">
-          <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">إلغاء</button>
-          <button onclick="saveApiSettings()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">حفظ الإعدادات</button>
-        </div>
+      <div class="pillars">
+        <div class="pillar" data-i18n="pil1">1. Observation Gemba</div>
+        <div class="pillar" data-i18n="pil2">2. Rigueur Normative</div>
+        <div class="pillar" data-i18n="pil3">3. Analyse Cause Racine</div>
+        <div class="pillar" data-i18n="pil4">4. Poka-Yoke Digital</div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 space-y-2"></div>
+  <!-- Skills & Standards Section -->
+  <section class="container" id="skills" style="padding-top:10px;">
+    <div class="section-head">
+      <div class="section-kicker" data-i18n="secSkillKicker">Socle de Compétences</div>
+      <h2 class="section-title" data-i18n="secSkillTitle">Expertise Métrologie, Qualité Automobile &amp; Outils Digitaux</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3 data-i18n="sk1Title">Qualité Automobile &amp; Core Tools</h3>
+        <ul class="skill-list">
+          <li>IATF 16949:2016 &amp; ISO 9001:2015</li>
+          <li>AIAG Core Tools : MSA, SPC, AMDEC, PPAP, APQP</li>
+          <li>Résolution de problèmes : 8D, QRQC, Ishikawa, 5 Whys</li>
+          <li>Contrôle par échantillonnage ISO 2859-1 (AQL)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk2Title">Ingénierie de la Métrologie</h3>
+        <ul class="skill-list">
+          <li>ISO 10012 &amp; ISO/IEC 17025:2017</li>
+          <li>Calcul d'incertitudes (GUM) &amp; EMT (ISO 14253-1)</li>
+          <li>Gestion de parc, capabilité (TUR) &amp; Fiches de vie</li>
+          <li>Optimisation périodicité OPPERET (FD X 07-014)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk3Title">Amélioration Continue &amp; Audit</h3>
+        <ul class="skill-list">
+          <li>Lean Manufacturing, 5S, Poka-Yoke, Pareto 80/20</li>
+          <li>Évaluation &amp; développement fournisseurs (A/B/C)</li>
+          <li>Gestion des non-conformités &amp; actions CAPA</li>
+          <li>Indicateurs KPIs (PPM, OTD, Cpk, Taux de conformité)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk4Title">Digitalisation &amp; Outils Data</h3>
+        <ul class="skill-list">
+          <li>Développement d'outils Web Qualité (HTML/CSS/JS)</li>
+          <li>Tableaux de bord interactifs (Chart.js, SVG, Excel)</li>
+          <li>Automatisation de rapports PDF &amp; fichiers .xlsx</li>
+          <li>Déploiement Cloud (GitHub Pages, Netlify)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container" id="contact" style="padding-top:10px;">
+    <div class="contact-card">
+      <div>
+        <div class="section-kicker" data-i18n="contactKicker">Collaborons Ensemble</div>
+        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="contactTitle">À la recherche d'un Stage PFE ou d'un poste en Qualité / Métrologie Automobile</h2>
+        <p class="section-sub" data-i18n="contactSub">
+          N'hésitez pas à tester mes applications ci-dessus et à me contacter pour échanger sur vos enjeux qualité, métrologie ou digitalisation atelier.
+        </p>
+      </div>
+      <div class="contact-links no-print">
+        <a class="btn btn-primary" href="https://github.com/khli999" target="_blank" rel="noopener">GitHub (@khli999)</a>
+        <a class="btn btn-dark" href="mailto:boudraakhalid99@gmail.com" data-i18n="btnEmail">Envoyer un Email</a>
+        <a class="btn btn-light" href="https://www.linkedin.com/in/khalid-boudraa-263261259" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>BOUDRAA Khalid</strong> • Master 2 Ingénierie de la Métrologie et de la Qualité • <span data-i18n="footerNote">Portfolio Industriel — Qualité Automobile &amp; Métrologie</span>
+  </footer>
 
   <script>
-    // =========================================================================
-    // 1. BUILT-IN RICH OFFLINE LIBRARY (MSA & MOROCCAN DARIJA)
-    // =========================================================================
-    const STORY_LIBRARY = [
-      {
-        id: 'st-1',
-        source: 'تاريخية',
-        domain: 'العمل',
-        dialect: 'العربية الفصحى المعاصرة',
-        title: 'حجر الزاوية الذي رفضه البنّاؤون: كيف تصنع القيمة في صمت؟',
-        hook: 'هل تساءلت يوماً لماذا يسبقك أشخاص أقل منك موهبة في العمل، بينما يتجاهل الجميع جهدك الصامت؟',
-        duration: 'دقيقتان',
-        fullVoiceover: 'في القرن السادس عشر، كُلّف النحات الإيطالي مايكل أنجلو بنحت تمثال من كتلة رخام ضخمة كانت ملقاة في ساحة فلورنسا لأكثر من أربعين عاماً، بعدما رفضها أشهر النحاتين وقالوا إنها مشقوقة وغير صالحة.\n\nلم يشتكِ مايكل أنجلو من رداءة الحجر، ولم ينتظر رخاماً مثالياً من الجبال. أغلق على نفسه الورشة، وبدأ يزيل الزوائد بصبرٍ ودقة، حتى أخرج منها واحداً من أشهر الأعمال الفنية في التاريخ.\n\nاليوم في بيئة العمل، ننتظر أحياناً المدير المثالي، أو الفريق المتعاون، أو الظروف الخالية من الضغط لكي نبدع. لكن الحقيقة أن الفرص الحقيقية غالباً ما تأتي مغلّفة بمشاكل يتهرب منها الآخرون.\n\nالموظف أو المهندس الذي يشتكي من الفوضى يظل في مكانه، أما الذي يلتقط «الحجر المشقوق» ويحوله إلى نظام واضح وحل عملي، فهو الذي يصبح لا غنى عنه.',
-        actionableLesson: 'اختر اليوم مشكلة واحدة صغيرة يتذمر منها الجميع في عملك، ولا تشتكِ منها؛ بل اقترح لها حلاً عملياً بسيطاً وابدأ بتطبيقه.',
-        audienceQuestion: 'ما هي أكبر «كتلة رخام مشقوقة» أو عقبة واجهتها في عملك وتحولت لاحقاً إلى نقطة قوتك؟',
-        scenes: [
-          { id: 1, sceneTitle: 'المشهد 1: الخطاف', duration: 18, subtitle: 'لماذا يسبقك أحياناً من هم أقل منك موهبة؟', voiceover: 'هل تساءلت يوماً لماذا يسبقك أشخاص أقل منك موهبة في العمل، بينما يتجاهل الجميع جهدك الصامت؟', visualIdea: 'مكتب عصري في المساء، شاب ينظر إلى شاشة الحاسوب بتأمل.', imagePrompt: 'Cinematic vertical shot of a thoughtful young professional at a modern desk at dusk, warm amber desk lamp lighting, shallow depth of field, realistic, 8k, 9:16' },
-          { id: 2, sceneTitle: 'المشهد 2: الحجر المهمل', duration: 28, subtitle: 'كتلة رخام مهملة لأربعين عاماً في فلورنسا', voiceover: 'في فلورنسا، بقيت كتلة رخام ضخمة مهملة لأربعين عاماً لأن النحاتين قالوا إنها مشقوقة وغير صالحة.', visualIdea: 'كتلة رخام بيضاء ضخمة مهملة في ساحة إيطالية قديمة.', imagePrompt: 'Ancient Renaissance courtyard in Florence, a massive weathered marble block abandoned in the corner, golden hour sunlight, dramatic shadows, cinematic storytelling, 9:16' },
-          { id: 3, sceneTitle: 'المشهد 3: العمل في صمت', duration: 30, subtitle: 'الإبداع لا ينتظر الظروف المثالية', voiceover: 'لم ينتظر مايكل أنجلو ظروفاً مثالية؛ أغلق ورشته وبدأ يزيل الزوائد بصبر حتى أخرج تحفة خالدة.', visualIdea: 'يد نحات تعمل بدقة بالإزميل وسط غبار الرخام.', imagePrompt: 'Close-up of a sculptor hands chiseling white marble, fine dust floating in a warm sunbeam inside a dark workshop, cinematic mood, ultra detailed, 9:16' },
-          { id: 4, sceneTitle: 'المشهد 4: الإسقاط على الواقع', duration: 28, subtitle: 'الفرص الحقيقية تأتي مغلّفة بمشاكل', voiceover: 'في عملنا اليوم، الفرص الحقيقية لا تأتي مثالية، بل تأتي مغلفة بمشاكل يتهرب منها الآخرون.', visualIdea: 'مهندس يرتب ملفات ومخططات معقدة ويحولها إلى لوحة واضحة.', imagePrompt: 'Modern industrial engineer organizing complex blueprints and charts into a clean dashboard, warm office lighting, focused expression, cinematic realism, 9:16' },
-          { id: 5, sceneTitle: 'المشهد 5: العبرة والخاتمة', duration: 20, subtitle: 'التقط المشكلة وحوّلها إلى بصمتك الخاصة', voiceover: 'لا تنتظر الظروف المثالية؛ التقط المشكلة التي يهرب منها الجميع، وحوّلها إلى بصمتك الخاصة.', visualIdea: 'شروق شمس دافئ من نافذة مكتب مع دفتر ملاحظات مفتوح.', imagePrompt: 'Warm sunrise through a modern office window, open notebook with a pen and a cup of coffee, inspiring calm atmosphere, golden tones, 9:16' }
-        ]
+    const I18N = {
+      fr: {
+        dir: 'ltr',
+        navProjects: 'Applications Live', navSkills: 'Compétences & Normes', navContact: 'Contact',
+        statusPill: 'Disponible — Stage PFE / Opportunité Industrie Automobile (Qualité & Métrologie)',
+        heroRole: 'Master 2 — Ingénierie de la Métrologie et de la Qualité • Orienté Secteur Automobile',
+        heroDesc: "Passionné par la qualité industrielle, la métrologie et la digitalisation des processus terrain. J'applique une approche « Problem Hunter » pour transformer les irritants quotidiens des ateliers et laboratoires en outils numériques conformes aux standards IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012 et ISO/IEC 17025.",
+        btnExplore: 'Découvrir mes 4 Outils Live', btnPrint: 'Exporter / Imprimer',
+        heroCardTitle: 'Profil Technique & Impact Digital',
+        stat1: 'Applications Web Déployées', stat2: 'Core Tools & ISO 10012 / 17025',
+        stat3: 'Langues (FR / EN / AR)', stat4: 'Orienté Terrain & Audit',
+        secProjKicker: 'Portfolio Industriel Interactif',
+        secProjTitle: 'Mes 4 Solutions Digitales — Qualité & Métrologie',
+        secProjSub: "Chaque application est fonctionnelle en ligne, conçue pour éliminer les erreurs de calcul manuel, accélérer les décisions terrain et garantir la conformité lors des audits.",
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: "Plateforme d'analyse de capabilité des systèmes de mesure (Répétabilité & Reproductibilité) selon le référentiel AIAG MSA 4ème édition, indispensable pour les qualifications PPAP / IATF 16949.",
+        p1f1: 'Calcul automatique EV, AV, GRR, %Tolerance et ndc',
+        p1f2: "Graphiques de contrôle et diagnostic d'acceptabilité",
+        p1f3: 'Interface multilingue et rapport prêt pour validation qualité',
+        p2Title: 'QualiFlow — Contrôle AQL & Résolution 8D',
+        p2Desc: "Système intégré reliant le contrôle par échantillonnage (ISO 2859-1) au workflow de résolution de problèmes 8D (IATF 16949 § 10.2.3) : un lot rejeté génère automatiquement son rapport 8D.",
+        p2f1: 'Tables ISO 2859-1 exactes (règle des flèches + AQL 0 critique)',
+        p2f2: "Diagramme d'Ishikawa SVG dynamique + 5 Pourquoi (Occ. / Non-Dét.)",
+        p2f3: 'Tableau de bord KPIs (PPM, Pareto 80/20) & export Excel/PDF',
+        p3Title: 'MetroFlow — Parc Métrologique & EMT',
+        p3Desc: "Gestion complète du parc d'équipements de mesure (ISO 10012), déclaration de conformité avec incertitude (ISO 14253-1 / ILAC-G8) et optimisation des périodicités d'étalonnage via OPPERET.",
+        p3f1: "Alertes d'échéance, plan de charge 12 mois & Fiches de Vie",
+        p3f2: 'Vérification |E| + U ≤ EMT, ratio TUR et graphique SVG',
+        p3f3: "Calculateur OPPERET (8 critères) avec justification d'audit",
+        p4Title: 'LBE — Tableau de Bord Évaluation Fournisseurs',
+        p4Desc: "Outil de pilotage et de notation multi-critères des prestataires et fournisseurs d'un laboratoire (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) avec classement automatique A/B/C et fiches individuelles.",
+        p4f1: 'Scoring pondéré (Conformité, OTD, CoA/FDS, Réclamations)',
+        p4f2: '4 graphiques interactifs + fiches fournisseurs individuelles',
+        p4f3: "Suivi des réceptions, non-conformités et rapport PDF d'audit",
+        btnOpenApp: "Ouvrir l'application ↗",
+        mindTitle: 'Approche « Problem Hunter » & Digitalisation Terrain',
+        mindDesc: "Plutôt que d'attendre l'incident client ou la non-conformité d'audit, j'observe les frictions réelles sur le Gemba (tableaux papier AQL, fichiers Excel dispersés, suivi manuel des étalonnages) pour concevoir des outils simples, fiables et immédiatement exploitables par les techniciens et ingénieurs.",
+        pil1: '1. Observation Gemba', pil2: '2. Rigueur Normative', pil3: '3. Analyse Cause Racine', pil4: '4. Poka-Yoke Digital',
+        secSkillKicker: 'Socle de Compétences',
+        secSkillTitle: 'Expertise Métrologie, Qualité Automobile & Outils Digitaux',
+        sk1Title: 'Qualité Automobile & Core Tools', sk2Title: 'Ingénierie de la Métrologie',
+        sk3Title: 'Amélioration Continue & Audit', sk4Title: 'Digitalisation & Outils Data',
+        contactKicker: 'Collaborons Ensemble',
+        contactTitle: "À la recherche d'un Stage PFE ou d'un poste en Qualité / Métrologie Automobile",
+        contactSub: "N'hésitez pas à tester mes applications ci-dessus et à me contacter pour échanger sur vos enjeux qualité, métrologie ou digitalisation atelier.",
+        btnEmail: 'Envoyer un Email',
+        footerNote: 'Portfolio Industriel — Qualité Automobile & Métrologie'
       },
-      {
-        id: 'st-2',
-        source: 'سيرة ملهمة',
-        domain: 'النفس',
-        dialect: 'العربية الفصحى المعاصرة',
-        title: 'قاعدة الدقائق الخمس التي أنقذت أعصاب كاتب وقائد عالمي',
-        hook: 'كم قراراً ندمت عليه لاحقاً لأنك اتخذته في لحظة غضب لم تتجاوز ثلاثين ثانية؟',
-        duration: 'دقيقتان',
-        fullVoiceover: 'يُروى عن الرئيس الأمريكي الأسبق أبراهام لينكولن أنه كلما استفزّه أحد القادة بخطأ جسيم، كان يجلس فوراً ويكتب له رسالة شديدة اللهجة يفرّغ فيها كل غضبه، ثم يطويها ويضعها في درج مكتبه ويكتب عليها: «لم تُرسَل».\n\nبعد وفاته، وجدوا عشرات الرسائل المخبأة في ذلك الدرج. لم يرسلها يوماً، لأنه كان يدرك أن الرسالة الأولى يكتبها الغضب، أما القرار الصحيح فيكتبه الهدوء.\n\nفي عصر الرسائل الفورية اليوم، صارت المسافة بين الغضب والندم هي «ضغطة زر» واحدة. نردّ بعجلة لنشعر بانتصار لحظي، ثم ندفع الثمن أسابيع من التوتر.\n\nالاتزان النفسي لا يعني ألا تغضب، بل يعني أن تملك «درجاً ذهنياً» تؤجل فيه الرد حتى يبرد الانفعال.',
-        actionableLesson: 'في المرة القادمة التي تستفزك فيها رسالة أو موقف، اكتب ردك في «الملاحظات» وليس في المحادثة، واتركه 15 دقيقة قبل أن تقرر ما ستفعله.',
-        audienceQuestion: 'هل سبق أن أنقذك «تأجيل الرد» من مشكلة كبيرة؟ شاركنا تجربتك.',
-        scenes: [
-          { id: 1, sceneTitle: 'المشهد 1: الخطاف', duration: 16, subtitle: 'كم قراراً ندمت عليه في لحظة غضب؟', voiceover: 'كم قراراً ندمت عليه لأنك اتخذته في لحظة غضب لم تتجاوز ثلاثين ثانية؟', visualIdea: 'شخص يمسك هاتفه بتوتر وإصبعه فوق زر الإرسال.', imagePrompt: 'Close-up of a person holding a smartphone hesitating before pressing send, tense mood, warm and cool contrast lighting, cinematic, 9:16' },
-          { id: 2, sceneTitle: 'المشهد 2: رسائل الدرج', duration: 28, subtitle: 'رسائل الغضب تبقى في الدرج: «لم تُرسَل»', voiceover: 'كان لينكولن يكتب رسائل غاضبة لكل من يستفزه، ثم يطويها ويضعها في الدرج ويكتب عليها: لم تُرسَل.', visualIdea: 'مكتب خشبي كلاسيكي، يد تضع رسالة ورقية داخل درج.', imagePrompt: 'Vintage wooden desk with warm candlelight, a hand placing a sealed handwritten letter into an open drawer, timeless editorial aesthetic, 9:16' },
-          { id: 3, sceneTitle: 'المشهد 3: فخ السرعة اليوم', duration: 28, subtitle: 'المسافة بين الغضب والندم ضغطة زر واحدة', voiceover: 'في زمن الرسائل الفورية، صارت المسافة بين الغضب والندم ضغطة زر واحدة فقط.', visualIdea: 'إشعارات متتالية على شاشة هاتف مع خلفية مدينة مزدحمة.', imagePrompt: 'Modern smartphone screen glowing on a cafe table with blurred city rush in background, atmospheric depth, realistic cinematography, 9:16' },
-          { id: 4, sceneTitle: 'المشهد 4: الدرج الذهني', duration: 28, subtitle: 'القرار الصحيح يكتبه الهدوء لا الانفعال', voiceover: 'الاتزان النفسي لا يعني ألا تغضب، بل أن تملك درجاً ذهنياً تؤجل فيه الرد حتى يبرد الانفعال.', visualIdea: 'شخص يضع الهاتف جانباً ويأخذ نفساً عميقاً أمام نافذة.', imagePrompt: 'Calm person putting smartphone face down on table and taking a deep breath near a sunlit window, peaceful golden hour light, 9:16' },
-          { id: 5, sceneTitle: 'المشهد 5: التطبيق العملي', duration: 20, subtitle: 'اكتب ردك في الملاحظات وانتظر 15 دقيقة', voiceover: 'اكتب ردك الغاضب في الملاحظات لا في المحادثة، وانتظر ربع ساعة... ستشكر نفسك لاحقاً.', visualIdea: 'دفتر ملاحظات أنيق مفتوح بجانب فنجان شاي دافئ.', imagePrompt: 'Minimalist open journal on a clean wooden table with a warm cup of tea, soft morning sunlight, serene mood, 9:16' }
-        ]
+      en: {
+        dir: 'ltr',
+        navProjects: 'Live Apps', navSkills: 'Skills & Standards', navContact: 'Contact',
+        statusPill: 'Open to Opportunities — Final-Year Internship / Automotive Quality & Metrology',
+        heroRole: 'M.Sc. Student (Year 2) — Metrology & Quality Engineering • Automotive Industry Focus',
+        heroDesc: 'Passionate about industrial quality, metrology, and shop-floor digitalization. I apply a "Problem Hunter" mindset to turn recurring plant and lab bottlenecks into practical web tools compliant with IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012, and ISO/IEC 17025.',
+        btnExplore: 'Explore My 4 Live Tools', btnPrint: 'Export / Print',
+        heroCardTitle: 'Technical Profile & Digital Impact',
+        stat1: 'Deployed Web Applications', stat2: 'Core Tools & ISO 10012 / 17025',
+        stat3: 'Languages (FR / EN / AR)', stat4: 'Shop-Floor & Audit Ready',
+        secProjKicker: 'Interactive Industrial Portfolio',
+        secProjTitle: 'My 4 Digital Solutions — Quality & Metrology',
+        secProjSub: 'Each application is live and ready to test, engineered to eliminate manual calculation errors, speed up shop-floor decisions, and ensure audit readiness.',
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: 'Measurement Systems Analysis (Repeatability & Reproducibility) platform aligned with AIAG MSA 4th Edition, essential for PPAP and IATF 16949 qualifications.',
+        p1f1: 'Automatic EV, AV, GRR, %Tolerance, and ndc calculation',
+        p1f2: 'Control charts and statistical acceptability verdict',
+        p1f3: 'Multilingual interface with audit-ready sign-off report',
+        p2Title: 'QualiFlow — AQL Inspection & 8D Problem Solving',
+        p2Desc: 'Integrated workflow connecting ISO 2859-1 sampling inspection with IATF 16949 § 10.2.3 8D problem solving: a rejected lot auto-generates a pre-filled 8D report.',
+        p2f1: 'Exact ISO 2859-1 tables (arrow rule + AQL 0 for criticals)',
+        p2f2: 'Live SVG Ishikawa 5M diagram + Dual 5 Whys (Occ. / Non-Det.)',
+        p2f3: 'Quality KPIs dashboard (PPM, 80/20 Pareto) & Excel/PDF export',
+        p3Title: 'MetroFlow — Metrology Park & MPE Verification',
+        p3Desc: 'End-to-end measuring equipment management (ISO 10012), conformity assessment with uncertainty (ISO 14253-1 / ILAC-G8), and OPPERET calibration interval optimization.',
+        p3f1: 'Calibration due alerts, 12-month workload & Equipment Life Cards',
+        p3f2: '|E| + U ≤ MPE compliance check, TUR ratio & SVG guard-band chart',
+        p3f3: 'OPPERET (FD X 07-014) 8-criteria calculator with audit justification',
+        p4Title: 'LBE — Laboratory Supplier Evaluation Dashboard',
+        p4Desc: 'Multi-criteria supplier scoring and monitoring platform for testing laboratories (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) with automated A/B/C rating and scorecards.',
+        p4f1: 'Weighted scoring (Conformity, OTD, CoA/SDS, Claims)',
+        p4f2: '4 interactive charts + individual supplier scorecards',
+        p4f3: 'Incoming inspection log, non-conformities & PDF audit report',
+        btnOpenApp: 'Launch Live App ↗',
+        mindTitle: '"Problem Hunter" Mindset & Shop-Floor Digitalization',
+        mindDesc: 'Instead of waiting for customer complaints or audit findings, I hunt down hidden friction on the Gemba (paper AQL tables, scattered spreadsheets, manual calibration tracking) and build reliable, standards-compliant digital tools.',
+        pil1: '1. Gemba Observation', pil2: '2. Normative Rigor', pil3: '3. Root Cause Focus', pil4: '4. Digital Poka-Yoke',
+        secSkillKicker: 'Core Competencies',
+        secSkillTitle: 'Metrology, Automotive Quality & Digital Engineering',
+        sk1Title: 'Automotive Quality & Core Tools', sk2Title: 'Metrology Engineering',
+        sk3Title: 'Continuous Improvement & Audit', sk4Title: 'Digitalization & Data Tools',
+        contactKicker: "Let's Connect",
+        contactTitle: 'Seeking a Final-Year Internship (PFE) or Role in Automotive Quality & Metrology',
+        contactSub: 'Feel free to test the live tools above and reach out to discuss quality assurance, metrology, or shop-floor digitalization.',
+        btnEmail: 'Send an Email',
+        footerNote: 'Industrial Portfolio — Automotive Quality & Metrology'
       },
-      {
-        id: 'st-3',
-        source: 'تجربة حياتية',
-        domain: 'الأسرة',
-        dialect: 'الدارجة المغربية الراقية',
-        title: 'المكالمة اللي كانت غادي تفوت: ثمن الانشغال الدائم على أقرب الناس',
-        hook: 'حنا كنخدمو ليل ونهار على قبل عائلاتنا، ولكن فوقاش آخر مرة جلسنا معاهم بلا ما نشوفو فـ التليفون؟',
-        duration: 'دقيقتان',
-        fullVoiceover: 'واحد المهندس شاب كان ديما كيجاوب باه فـ التليفون بالزربة: «الواليد أنا فـ اجتماع»، «من بعد ونعيط ليك». كان كيحساب ليه ديما كاين الوقت فـ الويكاند.\n\nواحد النهار، التليفون سكت جوج سيمانات حيت باه دخل للسبيطار على غفلة. ملي دخل عندو للغرفة، حسّ بلي كاع دوك الاجتماعات «المستعجلة» ما كيسواو والو قدام عشرة دقايق يجلسها معاه على خاطر خاطرو.\n\nفـ زحمة الحياة اليومية، كنطيحو فـ واحد الوهم خطير: كنعطيو للبراني أحسن ابتسامة وأحسن تركيز، وكنخليو لدارنا وعائلتنا غير «الشياطة» ديال الطاقة ديالنا.\n\nالعائلة ما كتطلبش منك سوايع طويلة كل نهار، كتطلب غير دقايق صادقة تكون حاضر فيها بقلبك وعينيك، ماشي غير بجسدك.',
-        actionableLesson: 'خصص اليوم 15 دقيقة كاملة لواحد من عائلتك (الوالدين، الزوجة، أو الوليدات) وحط التليفون فـ بيت آخر بعيد عليكم.',
-        audienceQuestion: 'شنو هي العادة البسيطة اللي كتعاونك تحمي وقت عائلتك من ضغط الخدمة والتليفون؟',
-        scenes: [
-          { id: 1, sceneTitle: 'المشهد 1: الخطاف', duration: 18, subtitle: 'فوقاش آخر مرة جلسنا مع عائلتنا بلا تليفون؟', voiceover: 'حنا كنخدمو ليل ونهار على قبل عائلاتنا، ولكن فوقاش آخر مرة جلسنا معاهم بلا ما نشوفو فـ التليفون؟', visualIdea: 'مائدة عائلية دافئة وشخص منشغل بشاشة هاتفه.', imagePrompt: 'Warm family dining table in evening light, a young man distracted by his glowing phone while family members talk softly in the background, cinematic, 9:16' },
-          { id: 2, sceneTitle: 'المشهد 2: المكالمات المؤجلة', duration: 28, subtitle: '«أنا فـ اجتماع، من بعد ونعيط ليك»', voiceover: 'لسنوات، كان كيجاوب بالزربة: أنا فـ اجتماع، من بعد ونعيط ليك... كيحساب ليه الوقت ديما كاين.', visualIdea: 'هاتف يرن على مكتب مزدحم بالأوراق.', imagePrompt: 'Close-up of a smartphone ringing on an office desk with busy papers around, warm moody office lighting, realistic, 9:16' },
-          { id: 3, sceneTitle: 'المشهد 3: لحظة الوعي', duration: 30, subtitle: 'الاجتماعات المستعجلة لا تساوي لحظة قرب صادقة', voiceover: 'وملي مرض الواليد على غفلة، عرف بلي كاع الاجتماعات المستعجلة ما كيسواو والو قدام عشرة دقايق معاه.', visualIdea: 'شاب يمسك يد والده بحنان في غرفة هادئة.', imagePrompt: 'Emotional close-up of a young man gently holding his elderly father hand in a quiet softly lit room, warm compassionate tone, cinematic, 9:16' },
-          { id: 4, sceneTitle: 'المشهد 4: الحضور الحقيقي', duration: 26, subtitle: 'عطي لعائلتك تركيزك الكامل ماشي بقايا طاقتك', voiceover: 'العائلة ما كتطلبش سوايع طويلة، كتطلب غير دقايق صادقة تكون حاضر فيها بقلبك وعينيك.', visualIdea: 'أب وابنه يشربان الشاي المغربي في جلسة دافئة بدون هواتف.', imagePrompt: 'Father and adult son smiling and drinking mint tea together in a cozy sunlit living room, no phones, warm golden tones, realistic, 9:16' },
-          { id: 5, sceneTitle: 'المشهد 5: العبرة', duration: 18, subtitle: '15 دقيقة بلا تليفون اليوم كتفرق بزاف', voiceover: 'حط التليفون فـ بيت آخر ربع ساعة اليوم، وعطي لأقرب الناس ليك أجمل هدية: انتباهك الكامل.', visualIdea: 'هاتف موضوع بعيداً على رف خشبي في منزل دافئ.', imagePrompt: 'Smartphone placed face down on a wooden shelf, soft warm bokeh lights of a cozy home in the background, peaceful mood, 9:16' }
-        ]
+      ar: {
+        dir: 'rtl',
+        navProjects: 'الأدوات المباشرة', navSkills: 'الكفاءات والمعايير', navContact: 'تواصل معي',
+        statusPill: 'متاح — تدريب نهاية الدراسة (PFE) أو فرصة عمل في قطاع السيارات (الجودة والمترولوجيا)',
+        heroRole: 'طالب ماستر السنة الثانية — هندسة المترولوجيا والجودة • موجه لقطاع صناعة السيارات',
+        heroDesc: 'شغوف بالجودة الصناعية، المترولوجيا، ورقمنة العمليات الميدانية. أعتمد عقلية «صياد المشاكل» لتحويل الصعوبات اليومية في المصانع والمختبرات إلى أدوات رقمية عملية ومطابقة للمعايير الدولية IATF 16949 و AIAG MSA و ISO 2859-1 و ISO 10012 و ISO/IEC 17025.',
+        btnExplore: 'تصفح أدواتي الأربعة مباشرة', btnPrint: 'طباعة / PDF',
+        heroCardTitle: 'الملف التقني والأثر الرقمي',
+        stat1: 'تطبيقات ويب منشورة ومباشرة', stat2: 'معايير السيارات والمترولوجيا',
+        stat3: 'لغات (العربية / FR / EN)', stat4: 'جاهز للميدان والتدقيق',
+        secProjKicker: 'معرض أعمال صناعي تفاعلي',
+        secProjTitle: 'حلولي الرقمية الأربعة — الجودة والمترولوجيا',
+        secProjSub: 'كل تطبيق يعمل مباشرة عبر الإنترنت، ومصمم لتفادي أخطاء الحساب اليدوي، تسريع اتخاذ القرار في الميدان، وضمان المطابقة التامة أثناء التدقيق.',
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: 'منصة تحليل قدرة أنظمة القياس (التكرارية وإعادة الإنتاج) وفق مرجع AIAG MSA الطبعة الرابعة، أداة أساسية لتأهيل وسائل القياس في قطاع السيارات (PPAP / IATF 16949).',
+        p1f1: 'حساب تلقائي لمؤشرات EV و AV و GRR و %Tolerance و ndc',
+        p1f2: 'رسوم بيانية للمراقبة وتشخيص فوري لقبول نظام القياس',
+        p1f3: 'واجهة متعددة اللغات وتقرير جاهز للمصادقة والتدقيق',
+        p2Title: 'QualiFlow — فحص العينات AQL وحل المشاكل 8D',
+        p2Desc: 'نظام متكامل يربط فحص العينات (ISO 2859-1) بمنهجية حل المشاكل 8D (IATF 16949 § 10.2.3): عند رفض أي دفعة يتم فتح وتعبئة تقرير 8D تلقائياً.',
+        p2f1: 'جداول ISO 2859-1 الدقيقة (قاعدة الأسهم + AQL 0 للعيوب الحرجة)',
+        p2f2: 'مخطط إيشيكاوا 5M تلقائي + 5 لماذا مزدوجة (الحدوث وعدم الاكتشاف)',
+        p2f3: 'لوحة مؤشرات (PPM وباريتو 80/20) وتصدير Excel و PDF',
+        p3Title: 'MetroFlow — تدبير حظيرة القياس والتحقق من EMT',
+        p3Desc: 'إدارة شاملة لأجهزة القياس (ISO 10012)، التحقق من المطابقة مع الارتياب (ISO 14253-1 / ILAC-G8)، وتحسين دورية المعايرة بمنهجية OPPERET.',
+        p3f1: 'تنبيهات مواعيد المعايرة، خطة العمل السنوية وبطاقة حياة الجهاز',
+        p3f2: 'التحقق من |E| + U ≤ EMT وحساب نسبة TUR ورسم بياني SVG',
+        p3f3: 'حاسبة OPPERET (8 معايير) مع نص تبريري جاهز للتدقيق',
+        p4Title: 'LBE — لوحة قيادة تقييم الموردين للمختبرات',
+        p4Desc: 'نظام رقمي لتقييم ومراقبة موردي المختبرات وفق معيار ISO/IEC 17025 (§ 6.6 / § 7.10 / § 8.5) مع تصنيف تلقائي A/B/C وبطاقات تقييم فردية.',
+        p4f1: 'تنقيط موزون (المطابقة، احترام الآجال OTD، الوثائق، الشكايات)',
+        p4f2: '4 رسوم بيانية تفاعلية + بطاقة تقييم خاصة بكل مورد',
+        p4f3: 'سجل الاستلامات وعدم المطابقة مع استيراد/تصدير Excel و PDF',
+        btnOpenApp: 'فتح التطبيق مباشرة ↗',
+        mindTitle: 'عقلية «صياد المشاكل» ورقمنة الميدان الصناعي',
+        mindDesc: 'بدل انتظار وقوع شكاية زبون أو ملاحظة مدقق، أبحث عن نقاط الاحتكاك الحقيقية في الميدان (جداول AQL الورقية، ملفات Excel المبعثرة، تتبع المعايرة اليدوي) وأحولها إلى أدوات رقمية موثوقة يسهل على التقنيين والمهندسين العمل بها يومياً.',
+        pil1: '1. الملاحظة الميدانية (Gemba)', pil2: '2. الصرامة المعيارية (ISO/IATF)', pil3: '3. البحث عن السبب الجذري', pil4: '4. حلول Poka-Yoke رقمية',
+        secSkillKicker: 'قاعدة الكفاءات',
+        secSkillTitle: 'الخبرة في المترولوجيا، جودة السيارات والأدوات الرقمية',
+        sk1Title: 'جودة السيارات و Core Tools', sk2Title: 'هندسة المترولوجيا',
+        sk3Title: 'التحسين المستمر والتدقيق', sk4Title: 'الرقمنة وأدوات البيانات',
+        contactKicker: 'لنتواصل',
+        contactTitle: 'أبحث عن تدريب نهاية الدراسة (PFE) أو فرصة عمل في الجودة والمترولوجيا بقطاع السيارات',
+        contactSub: 'يمكنكم تجربة الأدوات الأربعة مباشرة أعلاه، والتواصل معي لمناقشة تحديات الجودة، المترولوجيا، أو رقمنة الورشات.',
+        btnEmail: 'إرسال بريد إلكتروني',
+        footerNote: 'بورتفوليو صناعي — جودة السيارات والمترولوجيا'
       }
-    ];
+    };
 
-    const WHATIF_LIBRARY = [
-      {
-        id: 'wi-1',
-        situation: 'ضغط عمل',
-        domain: 'العمل',
-        dialect: 'العربية الفصحى المعاصرة',
-        title: 'ماذا لو انفجر مديرك المتوتر بسبب ضغط العمل أمامك؟',
-        hook: 'مديرك متوتر، المواعيد ضيقة، والملاحظات تنهال عليك بحدة... كيف تتصرف دون أن تخسر كرامتك ولا مهنيتك؟',
-        duration: 'دقيقتان',
-        comparisonData: {
-          impulsiveAction: 'التبرير المتوتر السريع، إلقاء اللوم على الزملاء، أو الرد بحدة دفاعية تزيد اشتعال الموقف.',
-          impulsiveCost: 'تحوّل المشكلة من «مهمة عمل» إلى «صراع شخصي»، وتظهر بمظهر غير قادر على إدارة الضغوط.',
-          consciousAction: 'الاستماع دون مقاطعة، تدوين النقاط الأساسية، ثم قول: «فهمت الأولوية الآن، سأبدأ بالخطوة الأولى وأوافيك بالتحديث خلال ساعة».',
-          consciousResult: 'امتصاص التوتر فوراً، تحويل النقاش إلى حلول عملية، وبناء صورة مهنية ناضجة وموثوقة.'
-        },
-        fullVoiceover: 'في منتصف يوم عمل مزدحم، يدخل مديرك متوتراً بسبب ضغط الزبون أو تأخر التسليم، ويوجه لك ملاحظات قاسية بنبرة مستعجلة.\n\nرد الفعل العشوائي يجعلك تقاطعه لتبرر: «ليس خطئي، القسم الآخر هو الذي تأخر!». هنا يتحول النقاش من حل المشكلة إلى صراع أعصاب، وتخسر هدوءك وصورتك المهنية.\n\nأما رد الفعل المتزن الواعي، فيبدأ بفصل «النبرة المتوترة» عن «المعلومة المطلوبة». تمسك القلم، تستمع بهدوء، ثم تقول بثقة: «واضح أن هذا الملف أولوية قصوى الآن؛ سأركز عليه فوراً وأرسل لك التحديث الأول خلال ساعة».\n\nالاحترافية الحقيقية لا تظهر في الأيام السهلة، بل في اللحظة التي يبقى فيها الجميع متوتراً، بينما تبقى أنت نقطة الاتزان.',
-        actionableLesson: 'تحت ضغط العمل، لا ترد على «النبرة» بل رد على «الأولوية» بخطوة عملية واضحة ومحددة بوقت.',
-        audienceQuestion: 'كيف تتعامل عادةً مع ضغط المدير أو الزبائن المتوترين دون أن تفقد أعصابك؟',
-        scenes: [
-          { id: 1, sceneTitle: 'المشهد 1: ذروة الضغط', duration: 20, subtitle: 'ملاحظات حادة تحت ضغط المواعيد الضيقة', voiceover: 'في يوم عمل مزدحم، تتلقى ملاحظات حادة من مدير متوتر بسبب ضغط المواعيد.', visualIdea: 'مكتب عمل عصري، ساعة حائط، وملفات متراكمة.', imagePrompt: 'Busy modern office desk with stacked folders, laptop and clock, intense work pressure atmosphere, cinematic lighting, 9:16' },
-          { id: 2, sceneTitle: 'المشهد 2: الرد الاندفاعي', duration: 28, subtitle: 'التبرير وإلقاء اللوم يحولان العمل لصراع شخصي', voiceover: 'التبرير السريع وإلقاء اللوم يحولان مشكلة عمل عادية إلى صراع شخصي متوتر.', visualIdea: 'نقاش حاد في مكتب العمل وتوتر واضح.', imagePrompt: 'Tense workplace disagreement in a glass office, stressed expressions, cool dramatic tones, cinematic realism, 9:16' },
-          { id: 3, sceneTitle: 'المشهد 3: نقطة التحول الواعي', duration: 30, subtitle: 'افصل النبرة المتوترة عن الأولوية المطلوبة', voiceover: 'المحترف يفصل بين النبرة المتوترة والمعلومة، يدوّن الأولوية ويقترح خطة فورية.', visualIdea: 'مهندس يدون بهدوء في دفتره بملامح ثقة واتزان.', imagePrompt: 'Composed professional calmly writing notes in a notebook during a meeting, confident posture, warm balanced lighting, 9:16' },
-          { id: 4, sceneTitle: 'المشهد 4: النتيجة المهنية', duration: 24, subtitle: 'نقطة الاتزان وسط الفوضى تكسب ثقة الجميع', voiceover: 'تهدأ العاصفة، وتكسب ثقة الجميع لأنك كنت نقطة الاتزان وسط الفوضى.', visualIdea: 'فريق عمل يناقش الحلول بهدوء أمام شاشة عرض.', imagePrompt: 'Calm productive team reviewing a clean project plan on a screen, warm natural office light, realistic, 9:16' },
-          { id: 5, sceneTitle: 'المشهد 5: العبرة', duration: 18, subtitle: 'لا ترد على النبرة؛ رد على الأولوية بخطوة واضحة', voiceover: 'لا ترد على النبرة؛ رد على الأولوية بخطوة واضحة، فهذا هو تعريف القيادة الحقيقية.', visualIdea: 'شخص يعمل بتركيز وهدوء مع فنجان قهوة.', imagePrompt: 'Focused professional working smoothly at an organized desk, warm golden sunlight, serene productivity, 9:16' }
-        ]
-      },
-      {
-        id: 'wi-2',
-        situation: 'خلاف بسيط',
-        domain: 'الأسرة',
-        dialect: 'الدارجة المغربية الراقية',
-        title: 'ماذا لو كبر خلاف بسيط فـ الدار بسبب كلمة خرجات بلا قصد؟',
-        hook: 'كيفاش جملة صغيرة مدتها ثلاثة ثواني كتتحول لخصام كيدوم ثلاثة أيام؟ شوف الفرق بين جوج ردود أفعال.',
-        duration: 'دقيقتان',
-        comparisonData: {
-          impulsiveAction: 'تجاوب فـ البلاصة بصوت عالي وتجبد ملفات قديمة باش تبين بلي نتا اللي عندك الحق.',
-          impulsiveCost: 'كتبان رابح فـ النقاش، ولكن كتخسر هدوء الدار وصفاء القلوب لأيام.',
-          consciousAction: 'توقف ثلاثة ثواني، تنقص من نبرة صوتك، وتقول: «بان ليا عيينا اليوم، نرتاحو شوية ونفهمو بعضياتنا على خاطرنا».',
-          consciousResult: 'التوتر كيطيح فـ البلاصة، وسوء التفاهم كيتحل فـ جوج دقايق بلا جروح.'
-        },
-        fullVoiceover: 'تخيل راسك راجع للدار عيان من الخدمة، وسمعتي شي ملاحظة بنبرة قاصحة شوية على شي حاجة بسيطة ما تدارتش.\n\nفـ السيناريو الأول — رد الفعل العشوائي: كتشعل فـ البلاصة وترد بصوت عالي: «أنا كنضرب تمارة النهار كامل وما كاينش اللي يقدّر!». وكتبدأ تجبد مواضيع قديمة. النتيجة؟ صداع خاوي، قلوب مشحونة، وسكات ثقيل فـ الدار.\n\nأما فـ السيناريو الثاني — رد الفعل المتزن الواعي: كتاخد نفس عميق ثلاثة ثواني، كتفهم بلي العيا هو اللي كيهضر ماشي الكره، وكتقول بهدوء: «النهار كان طويل علينا بجوج، نرتاحو شوية ومن بعد نقادّو هاد الأمر مجموعين».\n\nالفرق بين السيناريوهين ماشي فـ الموقف، الفرق فـ «الثلاثة ثواني» اللي كتفصل بين الاندفاع والوعي.',
-        actionableLesson: 'فـ أي نقاش متوتر اليوم، نقص نبرة صوتك درجة وحدة بدل ما تعليها؛ غادي تلاحظ الطرف الآخر كيهدا تلقائياً.',
-        audienceQuestion: 'فـ لحظات الخلاف البسيط، شنو هي الجملة اللي كتبرد الموقف دغيا فـ تجربتك؟',
-        scenes: [
-          { id: 1, sceneTitle: 'المشهد 1: الموقف اليومي', duration: 18, subtitle: 'ملاحظة عابرة بنبرة قاصحة بعد يوم متعب', voiceover: 'كتدخل للدار عيان، وكتسمع ملاحظة عابرة بنبرة قاصحة شوية على حاجة بسيطة.', visualIdea: 'مدخل بيت دافئ في المساء، شخص يدخل بملامح إرهاق.', imagePrompt: 'Tired person entering a cozy home in the evening holding a work bag, warm dimly lit hallway, realistic cinematic, 9:16' },
-          { id: 2, sceneTitle: 'المشهد 2: رد الفعل العشوائي', duration: 28, subtitle: 'الصوت العالي وتصفية الحسابات القديمة', voiceover: 'فـ السيناريو الأول، كترد بصوت عالي وكتجبد ملفات قديمة باش تبين بلي عندك الحق.', visualIdea: 'إضاءة درامية متوترة تعكس جدالاً حاداً.', imagePrompt: 'Tense dramatic argument scene in a living room, high contrast cool and red shadows, emotional distance, cinematic, 9:16' },
-          { id: 3, sceneTitle: 'المشهد 3: الثمن الخفي', duration: 20, subtitle: 'تربح الجدال وتخسر هدوء الدار لأيام', voiceover: 'تقدر تربح الجدال، ولكن كتخسر هدوء الدار وصفاء القلوب لأيام.', visualIdea: 'شخص يجلس وحيداً بصمت ثقيل في غرفة هادئة.', imagePrompt: 'Person sitting alone on a sofa in heavy silence after an argument, moody quiet evening light, cinematic, 9:16' },
-          { id: 4, sceneTitle: 'المشهد 4: رد الفعل الواعي', duration: 30, subtitle: 'ثلاثة ثواني ديال الهدوء كتبدل كلشي', voiceover: 'أما بالوعي، كتوقف ثلاثة ثواني وكتقول بهدوء: نرتاحو شوية ونقادّو هاد الأمر مجموعين.', visualIdea: 'شخص يأخذ نفساً هادئاً ويبتسم بتفهم.', imagePrompt: 'Calm person taking a gentle breath and speaking kindly to partner, warm golden ambient home lighting, peaceful atmosphere, 9:16' },
-          { id: 5, sceneTitle: 'المشهد 5: العبرة', duration: 20, subtitle: 'إما تنتصر لنفسك، أو تنتصر لعلاقتك', voiceover: 'الفرق ديما فـ ثلاثة ثواني: إما تنتصر لنفسك، أو تنتصر لعلاقتك.', visualIdea: 'أجواء منزلية هادئة ومستقرة مع إضاءة دافئة.', imagePrompt: 'Peaceful warm home interior at evening with soft glowing lamps, sense of harmony and calm, 9:16' }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE & STORAGE
-    // =========================================================================
-    const STORAGE_LIB_KEY = 'hikaya_way_library_v2';
-    const STORAGE_AI_KEY = 'groq_api_key';
-    const STORAGE_AI_MODEL = 'groq_api_model';
-    const STORAGE_AI_MODELS_LIST = 'groq_active_models_list';
-    const STORAGE_AI_ENABLED = 'hikaya_way_ai_enabled';
-
-    const DEFAULT_GROQ_MODELS = [
-      'llama-3.3-70b-versatile',
-      'llama-3.1-8b-instant',
-      'openai/gpt-oss-120b',
-      'qwen/qwen3-32b'
-    ];
-
-    let currentMode = 'story';
-    let currentScript = null;
-    let savedLibrary = [];
-
-    function loadStorage() {
-      try {
-        const rawLib = localStorage.getItem(STORAGE_LIB_KEY);
-        savedLibrary = rawLib ? JSON.parse(rawLib) : [];
-      } catch (e) {
-        savedLibrary = [];
-      }
-      populateModelDropdown(getSavedModelsList(), localStorage.getItem(STORAGE_AI_MODEL) || DEFAULT_GROQ_MODELS[0]);
-      updateLibraryBadge();
-      updateEngineBadge();
-    }
-
-    function getSavedModelsList() {
-      try {
-        const raw = localStorage.getItem(STORAGE_AI_MODELS_LIST);
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {}
-      return DEFAULT_GROQ_MODELS;
-    }
-
-    function populateModelDropdown(modelsList, selectedModel) {
-      const sel = document.getElementById('groqModelSelect');
-      if (!sel) return;
-      const list = (modelsList && modelsList.length > 0) ? modelsList : DEFAULT_GROQ_MODELS;
-      sel.innerHTML = list.map(m => `<option value="${m}">${m}</option>`).join('');
-      if (selectedModel && list.includes(selectedModel)) {
-        sel.value = selectedModel;
-      } else {
-        sel.value = list[0];
-      }
-      const hint = document.getElementById('modelsCountHint');
-      if (hint) hint.textContent = `${list.length} نماذج متاحة`;
-    }
-
-    function saveLibraryStorage() {
-      try {
-        localStorage.setItem(STORAGE_LIB_KEY, JSON.stringify(savedLibrary));
-      } catch (e) {}
-      updateLibraryBadge();
-    }
-
-    function updateLibraryBadge() {
-      document.getElementById('libraryCountBadge').textContent = savedLibrary.length;
-    }
-
-    function isAiActive() {
-      const enabled = localStorage.getItem(STORAGE_AI_ENABLED) === 'true';
-      const key = (localStorage.getItem(STORAGE_AI_KEY) || '').trim();
-      return enabled && key.length > 10;
-    }
-
-    function updateEngineBadge() {
-      const active = isAiActive();
-      const dot = document.getElementById('engineDot');
-      const lbl = document.getElementById('engineLabel');
-      const activeModel = localStorage.getItem(STORAGE_AI_MODEL) || DEFAULT_GROQ_MODELS[0];
-      if (active) {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-        lbl.textContent = `Groq AI (${activeModel.split('/').pop()})`;
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        lbl.textContent = 'الوضع المحلي المجاني';
-      }
-    }
-
-    // =========================================================================
-    // 3. UI NAVIGATION & MODE HELPERS
-    // =========================================================================
-    function switchMainView(view) {
-      const studio = document.getElementById('viewStudio');
-      const library = document.getElementById('viewLibrary');
-      const btnS = document.getElementById('navStudioBtn');
-      const btnL = document.getElementById('navLibraryBtn');
-
-      if (view === 'library') {
-        studio.classList.add('hidden');
-        library.classList.remove('hidden');
-        btnL.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 transition flex items-center gap-1.5';
-        btnS.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition';
-        renderLibrary();
-      } else {
-        library.classList.add('hidden');
-        studio.classList.remove('hidden');
-        btnS.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition';
-        btnL.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5';
-      }
-    }
-
-    function selectMode(mode) {
-      currentMode = mode;
-      const bStory = document.getElementById('modeBtn_story');
-      const bWhatIf = document.getElementById('modeBtn_whatif');
-      const cStory = document.getElementById('controlsStory');
-      const cWhatIf = document.getElementById('controlsWhatIf');
-
-      if (mode === 'story') {
-        bStory.className = 'mode-card-active text-right p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5';
-        bWhatIf.className = 'text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 transition-all flex items-start gap-3.5';
-        cStory.classList.remove('hidden');
-        cWhatIf.classList.add('hidden');
-      } else {
-        bWhatIf.className = 'mode-card-active text-right p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5';
-        bStory.className = 'text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-300 transition-all flex items-start gap-3.5';
-        cWhatIf.classList.remove('hidden');
-        cStory.classList.add('hidden');
-      }
-    }
-
-    function pickStoryTopic(topic) {
-      document.getElementById('storyCustomTopic').value = topic;
-      showToast(`تم اختيار الموضوع: ${topic}`, 'info');
-    }
-
-    function switchOutputTab(tab) {
-      const tabs = ['voiceover', 'storyboard'];
-      tabs.forEach(t => {
-        const btn = document.getElementById('outTab_' + t);
-        const panel = document.getElementById('outPanel_' + t);
-        if (t === tab) {
-          btn.className = 'tab-btn-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
-          panel.classList.remove('hidden');
-        } else {
-          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-200/70 transition';
-          panel.classList.add('hidden');
-        }
+    function setLang(lang) {
+      const tr = I18N[lang] || I18N.fr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = tr.dir;
+      ['fr', 'en', 'ar'].forEach(c => {
+        document.getElementById('btnLang_' + c).classList.toggle('active', c === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (tr[key]) el.textContent = tr[key];
       });
     }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = type === 'error'
-        ? 'bg-rose-600 text-white border-rose-500'
-        : type === 'info'
-          ? 'bg-slate-900 text-amber-300 border-slate-700'
-          : 'bg-emerald-600 text-white border-emerald-500';
-      toast.className = `px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-bold transition-all duration-300 ${colors}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    function copyTextFallback(text, successMsg) {
-      if (!text) return;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg || 'تم النسخ بنجاح!');
-      } catch (e) {
-        showToast('تعذر النسخ التلقائي، يرجى التحديد والنسخ يدوياً.', 'error');
-      }
-      document.body.removeChild(ta);
-    }
-
-    // =========================================================================
-    // 4. GROQ MODEL DISCOVERY & SETTINGS MODAL (FIXES 404 PERMANENTLY)
-    // =========================================================================
-    function filterActiveChatModels(modelsArray) {
-      const excludedKeywords = ['whisper', 'tts', 'guard', 'playai', 'orpheus', 'safeguard', 'distil-whisper'];
-      const ids = (modelsArray || [])
-        .map(m => m.id)
-        .filter(id => {
-          if (!id) return false;
-          const lower = id.toLowerCase();
-          return !excludedKeywords.some(kw => lower.includes(kw));
-        });
-
-      // Prioritize flagship multilingual models at the top
-      const preferredOrder = ['llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'qwen/qwen3-32b', 'llama-3.1-8b-instant'];
-      ids.sort((a, b) => {
-        const ia = preferredOrder.indexOf(a);
-        const ib = preferredOrder.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return a.localeCompare(b);
-      });
-      return ids;
-    }
-
-    async function fetchGroqActiveModels(apiKey) {
-      const res = await fetch('https://api.groq.com/openai/v1/models', {
-        method: 'GET',
-        headers: {
-          'Authorization': `Bearer ${apiKey.trim()}`
-        }
-      });
-
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status}`);
-        err.status = res.status;
-        throw err;
-      }
-
-      const data = await res.json();
-      const chatModels = filterActiveChatModels(data.data || []);
-      if (chatModels.length === 0) {
-        throw new Error('لم يتم العثور على نماذج نصية نشطة في الحساب');
-      }
-      return chatModels;
-    }
-
-    function openSettingsModal() {
-      document.getElementById('aiModeToggle').checked = localStorage.getItem(STORAGE_AI_ENABLED) === 'true';
-      document.getElementById('groqApiKeyInput').value = localStorage.getItem(STORAGE_AI_KEY) || '';
-      populateModelDropdown(getSavedModelsList(), localStorage.getItem(STORAGE_AI_MODEL) || DEFAULT_GROQ_MODELS[0]);
-      const resEl = document.getElementById('groqTestResult');
-      resEl.classList.add('hidden');
-      resEl.textContent = '';
-      document.getElementById('settingsModal').classList.remove('hidden');
-      document.getElementById('settingsModal').classList.add('flex');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
-      document.getElementById('settingsModal').classList.remove('flex');
-    }
-
-    function saveApiSettings() {
-      const enabled = document.getElementById('aiModeToggle').checked;
-      const key = document.getElementById('groqApiKeyInput').value.trim();
-      const model = document.getElementById('groqModelSelect').value;
-      localStorage.setItem(STORAGE_AI_ENABLED, String(enabled));
-      localStorage.setItem(STORAGE_AI_KEY, key);
-      localStorage.setItem(STORAGE_AI_MODEL, model);
-      updateEngineBadge();
-      closeSettingsModal();
-      showToast(enabled && key ? `تم تفعيل Groq AI بنموذج: ${model}` : 'تم حفظ الإعدادات (الوضع المحلي المجاني).');
-    }
-
-    function clearApiKey() {
-      localStorage.removeItem(STORAGE_AI_KEY);
-      localStorage.setItem(STORAGE_AI_ENABLED, 'false');
-      document.getElementById('groqApiKeyInput').value = '';
-      document.getElementById('aiModeToggle').checked = false;
-      const resEl = document.getElementById('groqTestResult');
-      resEl.classList.add('hidden');
-      updateEngineBadge();
-      showToast('تم مسح المفتاح والعودة للوضع المحلي المجاني.', 'info');
-    }
-
-    async function testAndRefreshGroqModels() {
-      const key = document.getElementById('groqApiKeyInput').value.trim();
-      const statusEl = document.getElementById('groqTestResult');
-      const btn = document.getElementById('testGroqBtn');
-
-      statusEl.classList.remove('hidden');
-      if (!key) {
-        statusEl.className = 'p-3 rounded-xl text-xs font-bold bg-rose-950/80 border border-rose-700 text-rose-300';
-        statusEl.textContent = '❌ يرجى لصق مفتاح Groq API Key أولاً (يبدأ بـ gsk_).';
-        return;
-      }
-
-      btn.disabled = true;
-      statusEl.className = 'p-3 rounded-xl text-xs font-bold bg-slate-800 border border-slate-700 text-amber-300';
-      statusEl.textContent = '⏳ جاري الاتصال بخوادم Groq وجلب قائمة النماذج النشطة في حسابك...';
-
-      try {
-        const activeModels = await fetchGroqActiveModels(key);
-        const preferred = activeModels.includes('llama-3.3-70b-versatile') ? 'llama-3.3-70b-versatile' : activeModels[0];
-
-        localStorage.setItem(STORAGE_AI_KEY, key);
-        localStorage.setItem(STORAGE_AI_MODELS_LIST, JSON.stringify(activeModels));
-        localStorage.setItem(STORAGE_AI_MODEL, preferred);
-        localStorage.setItem(STORAGE_AI_ENABLED, 'true');
-        document.getElementById('aiModeToggle').checked = true;
-
-        populateModelDropdown(activeModels, preferred);
-        updateEngineBadge();
-
-        statusEl.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-950/90 border border-emerald-700 text-emerald-300';
-        statusEl.innerHTML = `✅ الاتصال ناجح! تم جلب <strong>${activeModels.length}</strong> نماذج نشطة وتفعيل النموذج: <span class="ltr-text text-amber-300">${preferred}</span>`;
-        showToast('✅ تم ربط Groq وتحديث النماذج بنجاح!');
-      } catch (err) {
-        statusEl.className = 'p-3 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-700 text-rose-300';
-        if (err.status === 401) {
-          statusEl.textContent = '❌ مفتاح API غير صالح (401) — تأكد من نسخ المفتاح كاملاً من console.groq.com/keys.';
-        } else if (err.status === 429) {
-          statusEl.textContent = '⚠️ ضغط مؤقت على الطلبات (429) — انتظر دقيقة ثم أعد المحاولة.';
-        } else {
-          statusEl.textContent = `❌ تعذر الاتصال بـ Groq (${err.message}). تحقق من الإنترنت أو جرب لاحقاً.`;
-        }
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // =========================================================================
-    // 5. OFFLINE GENERATOR & RANDOM INSPIRATION
-    // =========================================================================
-    function generateOffline() {
-      if (currentMode === 'story') {
-        const source = document.getElementById('storySource').value;
-        const domain = document.getElementById('storyDomain').value;
-        const dialect = document.getElementById('storyLang').value;
-        const custom = document.getElementById('storyCustomTopic').value.trim();
-
-        let match = STORY_LIBRARY.find(s => s.dialect === dialect && (s.domain === domain || s.source === source))
-          || STORY_LIBRARY.find(s => s.domain === domain)
-          || STORY_LIBRARY[Math.floor(Math.random() * STORY_LIBRARY.length)];
-
-        const copy = JSON.parse(JSON.stringify(match));
-        copy.mode = 'story';
-        copy.dialect = dialect;
-        copy.engine = 'المكتبة المحلية المجانية';
-        if (custom) {
-          copy.title = `${custom}: ${copy.title}`;
-        }
-        return copy;
-      } else {
-        const sit = document.getElementById('whatIfSituation').value;
-        const domain = document.getElementById('whatIfDomain').value;
-        const dialect = document.getElementById('whatIfLang').value;
-        const custom = document.getElementById('whatIfCustomDesc').value.trim();
-
-        let match = WHATIF_LIBRARY.find(w => w.dialect === dialect && (w.situation === sit || w.domain === domain))
-          || WHATIF_LIBRARY.find(w => w.situation === sit)
-          || WHATIF_LIBRARY[Math.floor(Math.random() * WHATIF_LIBRARY.length)];
-
-        const copy = JSON.parse(JSON.stringify(match));
-        copy.mode = 'whatif';
-        copy.dialect = dialect;
-        copy.engine = 'المكتبة المحلية المجانية';
-        if (custom) {
-          copy.title = `ماذا لو: ${custom}؟`;
-        }
-        return copy;
-      }
-    }
-
-    function generateOfflineFallbackNow() {
-      document.getElementById('fallbackPromptBox').classList.add('hidden');
-      document.getElementById('fallbackPromptBox').classList.remove('flex');
-      renderScript(generateOffline());
-      showToast('تم التوليد من المكتبة المحلية بنجاح!');
-    }
-
-    function triggerRandomInspiration() {
-      const pickStory = Math.random() > 0.45;
-      if (pickStory) {
-        selectMode('story');
-        const item = STORY_LIBRARY[Math.floor(Math.random() * STORY_LIBRARY.length)];
-        document.getElementById('storyDomain').value = item.domain;
-        document.getElementById('storyLang').value = item.dialect;
-        document.getElementById('storyCustomTopic').value = '';
-        const res = JSON.parse(JSON.stringify(item));
-        res.mode = 'story';
-        res.engine = 'إلهام عشوائي من المكتبة';
-        renderScript(res);
-      } else {
-        selectMode('whatif');
-        const item = WHATIF_LIBRARY[Math.floor(Math.random() * WHATIF_LIBRARY.length)];
-        document.getElementById('whatIfSituation').value = item.situation;
-        document.getElementById('whatIfDomain').value = item.domain;
-        document.getElementById('whatIfLang').value = item.dialect;
-        document.getElementById('whatIfCustomDesc').value = '';
-        const res = JSON.parse(JSON.stringify(item));
-        res.mode = 'whatif';
-        res.engine = 'إلهام عشوائي من المكتبة';
-        renderScript(res);
-      }
-      showToast('✨ تم اختيار فكرة ملهمة جاهزة للإنتاج!', 'info');
-    }
-
-    // =========================================================================
-    // 6. GROQ AI GENERATOR WITH AUTOMATIC 404 SELF-HEALING
-    // =========================================================================
-    async function callGroqCompletion(apiKey, model, systemPrompt, userBrief) {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model,
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userBrief }
-          ],
-          response_format: { type: 'json_object' },
-          temperature: 0.75
-        })
-      });
-
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status}`);
-        err.status = res.status;
-        throw err;
-      }
-
-      const data = await res.json();
-      const rawText = data?.choices?.[0]?.message?.content || '';
-      return JSON.parse(rawText);
-    }
-
-    async function generateWithGroq() {
-      const apiKey = (localStorage.getItem(STORAGE_AI_KEY) || '').trim();
-      let model = localStorage.getItem(STORAGE_AI_MODEL) || DEFAULT_GROQ_MODELS[0];
-
-      let userBrief = '';
-      let selectedDialect = 'العربية الفصحى المعاصرة';
-      let targetDur = 'دقيقتان';
-
-      if (currentMode === 'story') {
-        const source = document.getElementById('storySource').value;
-        const domain = document.getElementById('storyDomain').value;
-        selectedDialect = document.getElementById('storyLang').value;
-        targetDur = document.getElementById('storyTargetDuration').value;
-        const custom = document.getElementById('storyCustomTopic').value.trim();
-        userBrief = `Mode: Short Story + Real-World Projection (قصص وعبر بزاوية معاصرة). Story Type: ${source}. Domain: ${domain}. Dialect: ${selectedDialect}. Target Duration: ${targetDur}. Topic: ${custom || 'Choose an inspiring real-world relevant story'}.`;
-      } else {
-        const sit = document.getElementById('whatIfSituation').value;
-        const domain = document.getElementById('whatIfDomain').value;
-        selectedDialect = document.getElementById('whatIfLang').value;
-        targetDur = document.getElementById('whatIfTargetDuration').value;
-        const custom = document.getElementById('whatIfCustomDesc').value.trim();
-        userBrief = `Mode: "What If..." Life Scenario comparing Impulsive vs Conscious reaction. Situation: ${custom || sit}. Domain: ${domain}. Dialect: ${selectedDialect}. Target Duration: ${targetDur}.`;
-      }
-
-      const systemPrompt = `You are an expert Arabic storytelling and video scriptwriter. Return ONLY a valid JSON object matching this exact schema:
-{
-  "title": "compelling Arabic title",
-  "hook": "first 5 seconds attention-grabbing hook in Arabic",
-  "duration": "${targetDur}",
-  "fullVoiceover": "full clean narration script in ${selectedDialect}",
-  "comparisonData": ${currentMode === 'whatif' ? '{"impulsiveAction":"...","impulsiveCost":"...","consciousAction":"...","consciousResult":"..."}' : 'null'},
-  "actionableLesson": "one clear practical lesson for today in ${selectedDialect}",
-  "audienceQuestion": "engaging question for comments in ${selectedDialect}",
-  "scenes": [
-    {
-      "id": 1,
-      "sceneTitle": "المشهد 1: ...",
-      "duration": 20,
-      "subtitle": "concise Arabic on-screen subtitle for this scene",
-      "voiceover": "Arabic narration segment for this scene",
-      "visualIdea": "Arabic visual description",
-      "imagePrompt": "Detailed English cinematic AI image prompt, warm lighting, photorealistic, 9:16"
-    }
-  ]
-}
-Include 5 to 6 well-paced scenes. Make the Arabic natural, eloquent, and deeply relatable.`;
-
-      let parsed;
-      try {
-        parsed = await callGroqCompletion(apiKey, model, systemPrompt, userBrief);
-      } catch (err) {
-        // Automatic 404 Self-Healing: refresh active models from Groq account and retry seamlessly
-        if (err.status === 404) {
-          const freshModels = await fetchGroqActiveModels(apiKey);
-          const fallbackModel = freshModels.includes('llama-3.3-70b-versatile') ? 'llama-3.3-70b-versatile' : freshModels[0];
-          localStorage.setItem(STORAGE_AI_MODELS_LIST, JSON.stringify(freshModels));
-          localStorage.setItem(STORAGE_AI_MODEL, fallbackModel);
-          populateModelDropdown(freshModels, fallbackModel);
-          updateEngineBadge();
-          model = fallbackModel;
-          parsed = await callGroqCompletion(apiKey, model, systemPrompt, userBrief);
-        } else {
-          throw err;
-        }
-      }
-
-      parsed.mode = currentMode;
-      parsed.dialect = selectedDialect;
-      parsed.engine = `Groq AI (${model})`;
-      if (Array.isArray(parsed.scenes)) {
-        parsed.scenes = parsed.scenes.map((s, idx) => ({
-          id: s.id || (idx + 1),
-          sceneTitle: s.sceneTitle || `المشهد ${idx + 1}`,
-          duration: Number(s.duration || s.durationSec) || 20,
-          subtitle: s.subtitle || s.narration || '',
-          voiceover: s.voiceover || s.narration || '',
-          visualIdea: s.visualIdea || '',
-          imagePrompt: s.imagePrompt || ''
-        }));
-      }
-      return parsed;
-    }
-
-    async function handleGenerate() {
-      const btn = document.getElementById('generateBtn');
-      const btnTxt = document.getElementById('generateBtnText');
-      const fbBox = document.getElementById('fallbackPromptBox');
-      fbBox.classList.add('hidden');
-      fbBox.classList.remove('flex');
-      btn.disabled = true;
-
-      if (isAiActive()) {
-        btnTxt.textContent = 'جاري التوليد عبر Groq AI...';
-        try {
-          const aiScript = await generateWithGroq();
-          renderScript(aiScript);
-          showToast('⚡ تم توليد السكريبت بنجاح عبر Groq AI!');
-        } catch (err) {
-          let msg = `خطأ في الاتصال (${err.message})`;
-          if (err.status === 401) msg = 'مفتاح API غير صالح (401) — راجع الإعدادات.';
-          else if (err.status === 429) msg = 'ضغط مؤقت على الطلبات (429) — حاول بعد دقيقة.';
-          document.getElementById('fallbackErrorMsg').textContent = msg;
-          fbBox.classList.remove('hidden');
-          fbBox.classList.add('flex');
-          showToast(msg, 'error');
-        } finally {
-          btn.disabled = false;
-          btnTxt.textContent = 'توليد السكريبت والمشاهد الآن';
-        }
-      } else {
-        renderScript(generateOffline());
-        showToast('تم توليد السكريبت والمشاهد بنجاح!');
-        btn.disabled = false;
-      }
-    }
-
-    // =========================================================================
-    // 7. RENDERING, LIVE EDITING & EXPORT BRIDGE (.JSON FOR VIDEO STUDIO)
-    // =========================================================================
-    function renderScript(scriptObj) {
-      currentScript = scriptObj;
-
-      document.getElementById('outEngineUsed').textContent = scriptObj.engine || 'محرك محلي فوري';
-      document.getElementById('outModeBadge').textContent = scriptObj.mode === 'whatif'
-        ? 'سيناريوهات «ماذا لو...»'
-        : 'قصص وعبر بزاوية معاصرة';
-      document.getElementById('outDialectBadge').textContent = scriptObj.dialect || 'العربية الفصحى المعاصرة';
-      document.getElementById('outTitle').value = scriptObj.title || '';
-      document.getElementById('outHookInput').value = scriptObj.hook || '';
-      document.getElementById('outVoiceoverText').value = scriptObj.fullVoiceover || '';
-      document.getElementById('outLessonCardText').textContent = scriptObj.actionableLesson || '';
-      document.getElementById('outQuestionCardText').textContent = scriptObj.audienceQuestion || '';
-
-      const compBox = document.getElementById('comparisonBox');
-      if (scriptObj.mode === 'whatif' && scriptObj.comparisonData) {
-        compBox.classList.remove('hidden');
-        compBox.classList.add('grid');
-        document.getElementById('compImpulsiveAction').textContent = scriptObj.comparisonData.impulsiveAction || '';
-        document.getElementById('compImpulsiveCost').textContent = scriptObj.comparisonData.impulsiveCost || '';
-        document.getElementById('compConsciousAction').textContent = scriptObj.comparisonData.consciousAction || '';
-        document.getElementById('compConsciousResult').textContent = scriptObj.comparisonData.consciousResult || '';
-      } else {
-        compBox.classList.add('hidden');
-        compBox.classList.remove('grid');
-      }
-
-      updateWordCountAndDuration();
-      renderStoryboardCards();
-    }
-
-    function updateWordCountAndDuration() {
-      const text = document.getElementById('outVoiceoverText').value || '';
-      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-      document.getElementById('outWordCount').textContent = words;
-      const estSeconds = Math.max(30, Math.round((words / 115) * 60));
-      const mins = Math.floor(estSeconds / 60);
-      const secs = estSeconds % 60;
-      document.getElementById('outDuration').textContent = mins > 0
-        ? `${mins}:${String(secs).padStart(2, '0')} دقيقة`
-        : `${secs} ثانية`;
-    }
-
-    function syncTitleEdit() {
-      if (currentScript) currentScript.title = document.getElementById('outTitle').value;
-    }
-
-    function syncHookEdit() {
-      if (currentScript) currentScript.hook = document.getElementById('outHookInput').value;
-    }
-
-    function syncVoiceoverEdit() {
-      if (currentScript) {
-        currentScript.fullVoiceover = document.getElementById('outVoiceoverText').value;
-        updateWordCountAndDuration();
-      }
-    }
-
-    function syncSceneSubtitle(idx, val) {
-      if (currentScript?.scenes?.[idx]) {
-        currentScript.scenes[idx].subtitle = val;
-      }
-    }
-
-    function syncSceneVoiceover(idx, val) {
-      if (currentScript?.scenes?.[idx]) {
-        currentScript.scenes[idx].voiceover = val;
-      }
-    }
-
-    function syncSceneDuration(idx, val) {
-      if (currentScript?.scenes?.[idx]) {
-        currentScript.scenes[idx].duration = Math.max(3, Number(val) || 15);
-      }
-    }
-
-    function renderStoryboardCards() {
-      const container = document.getElementById('storyboardList');
-      const scenes = (currentScript && currentScript.scenes) || [];
-      document.getElementById('sceneCountBadge').textContent = scenes.length;
-
-      container.innerHTML = scenes.map((sc, idx) => `
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
-              <span class="font-extrabold text-sm text-slate-900">${sc.sceneTitle || ('المشهد ' + (idx + 1))}</span>
-              <div class="flex items-center gap-1.5">
-                <input type="number" min="3" max="120" value="${sc.duration || 20}" oninput="syncSceneDuration(${idx}, this.value)" class="w-14 px-2 py-0.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-extrabold text-center focus:outline-none" />
-                <span class="text-xs font-bold text-amber-800">ثانية</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">نص الترجمة على الشاشة (Subtitle)</label>
-              <input type="text" value="${(sc.subtitle || '').replace(/"/g, '&quot;')}" oninput="syncSceneSubtitle(${idx}, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:border-amber-500 focus:outline-none" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">التعليق الصوتي للمشهد (Voiceover)</label>
-              <textarea rows="2" oninput="syncSceneVoiceover(${idx}, this.value)" class="w-full p-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm text-slate-700 focus:border-amber-500 focus:outline-none">${sc.voiceover || ''}</textarea>
-            </div>
-
-            <div class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100">
-              <strong class="text-slate-800">🎬 الفكرة البصرية:</strong> ${sc.visualIdea || '—'}
-            </div>
-          </div>
-
-          <div class="bg-slate-900 text-slate-200 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-amber-400">🎨 AI Image Prompt (English)</span>
-              <button onclick="copyScenePrompt(${idx})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold transition">نسخ البرومبت</button>
-            </div>
-            <p class="ltr-text text-[11px] text-slate-300 leading-relaxed">${sc.imagePrompt || ''}</p>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function copyScenePrompt(idx) {
-      const prompt = currentScript?.scenes?.[idx]?.imagePrompt || '';
-      copyTextFallback(prompt, 'تم نسخ برومبت الصورة (English)!');
-    }
-
-    function copyVoiceover() {
-      const txt = document.getElementById('outVoiceoverText').value || '';
-      copyTextFallback(txt, 'تم نسخ النص الصوتي الكامل!');
-    }
-
-    function buildFullPlainText() {
-      if (!currentScript) return '';
-      let out = `العنوان: ${currentScript.title}\nاللهجة: ${currentScript.dialect || ''}\nالمدة التقديرية: ${document.getElementById('outDuration').textContent}\n\n`;
-      out += `--- الخطاف (أول 5 ثوانٍ) ---\n${currentScript.hook}\n\n`;
-      if (currentScript.comparisonData) {
-        out += `--- رد الفعل العشوائي المندفع ---\n${currentScript.comparisonData.impulsiveAction}\nالنتيجة: ${currentScript.comparisonData.impulsiveCost}\n\n`;
-        out += `--- رد الفعل المتزن الواعي ---\n${currentScript.comparisonData.consciousAction}\nالنتيجة: ${currentScript.comparisonData.consciousResult}\n\n`;
-      }
-      out += `--- النص الكامل للتعليق الصوتي ---\n${currentScript.fullVoiceover}\n\n`;
-      out += `--- الدرس العملي القابل للتطبيق اليوم ---\n${currentScript.actionableLesson}\n\n`;
-      out += `--- سؤال التفاعل للجمهور ---\n${currentScript.audienceQuestion}\n\n`;
-      out += `--- تقطيع المشاهد وبرومبتات الصور ---\n`;
-      (currentScript.scenes || []).forEach((s, i) => {
-        out += `\n[${i + 1}] ${s.sceneTitle} (${s.duration}s)\nالترجمة: ${s.subtitle}\nالصوت: ${s.voiceover}\nPrompt: ${s.imagePrompt}\n`;
-      });
-      return out;
-    }
-
-    function copyFullScript() {
-      copyTextFallback(buildFullPlainText(), 'تم نسخ السكريبت الكامل مع المشاهد!');
-    }
-
-    function downloadTxt() {
-      const text = buildFullPlainText();
-      const blob = new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Hikaya_Script_${Date.now()}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تحميل الملف النصي (.txt).');
-    }
-
-    function downloadVideoJson(scriptObj = null) {
-      const src = scriptObj || currentScript;
-      if (!src) return;
-      const scenesNormalized = (src.scenes || []).map((s, i) => ({
-        id: s.id || (i + 1),
-        duration: Number(s.duration || s.durationSec) || 20,
-        subtitle: s.subtitle || s.narration || '',
-        voiceover: s.voiceover || s.narration || '',
-        imagePrompt: s.imagePrompt || ''
-      }));
-      const totalDuration = scenesNormalized.reduce((acc, s) => acc + s.duration, 0);
-
-      const exportPayload = {
-        title: src.title,
-        mode: src.mode,
-        dialect: src.dialect || 'العربية الفصحى المعاصرة',
-        totalDuration,
-        scenes: scenesNormalized
-      };
-      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Hikaya_Montage_${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('🎞️ تم تصدير ملف المونتاج (.json) جاهزاً لاستوديو الفيديو!');
-    }
-
-    // =========================================================================
-    // 8. SAVED LIBRARY MANAGEMENT
-    // =========================================================================
-    function saveCurrentToLibrary() {
-      if (!currentScript) return;
-      const entry = JSON.parse(JSON.stringify(currentScript));
-      entry.savedId = 'lib-' + Date.now();
-      entry.savedAt = new Date().toLocaleDateString('ar-MA');
-      savedLibrary.unshift(entry);
-      saveLibraryStorage();
-      showToast('💾 تم حفظ السكريبت في مكتبتك بنجاح!');
-    }
-
-    function renderLibrary() {
-      const grid = document.getElementById('libraryGrid');
-      if (savedLibrary.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-400 text-sm">لا توجد سكريبتات محفوظة بعد. اضغط على «حفظ في مكتبتي» من الستوديو.</div>`;
-        return;
-      }
-      grid.innerHTML = savedLibrary.map(item => `
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.mode === 'whatif' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
-                ${item.mode === 'whatif' ? 'ماذا لو...' : 'قصص وعبر'}
-              </span>
-              <span class="text-[11px] text-slate-400">${item.savedAt || ''}</span>
-            </div>
-            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${item.title}</h3>
-            <p class="text-xs text-slate-500 line-clamp-2">${item.hook || ''}</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-            <button onclick="loadFromLibrary('${item.savedId}')" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">فتح وتعديل</button>
-            <button onclick="exportLibJson('${item.savedId}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">JSON</button>
-            <button onclick="deleteFromLibrary('${item.savedId}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">حذف</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function loadFromLibrary(savedId) {
-      const item = savedLibrary.find(x => x.savedId === savedId);
-      if (!item) return;
-      selectMode(item.mode || 'story');
-      renderScript(item);
-      switchMainView('studio');
-      showToast('تم فتح السكريبت من مكتبتك.');
-    }
-
-    function exportLibJson(savedId) {
-      const item = savedLibrary.find(x => x.savedId === savedId);
-      if (item) downloadVideoJson(item);
-    }
-
-    function deleteFromLibrary(savedId) {
-      savedLibrary = savedLibrary.filter(x => x.savedId !== savedId);
-      saveLibraryStorage();
-      renderLibrary();
-      showToast('تم حذف السكريبت من المكتبة.', 'info');
-    }
-
-    // =========================================================================
-    // 9. INIT
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      loadStorage();
-      renderScript(generateOffline());
-    });
   </script>
 </body>
 </html>
