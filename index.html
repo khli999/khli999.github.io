@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUDRAA Khalid — Portfolio Ingénierie de la Métrologie &amp; Qualité Automobile</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #1e293b;
+      --surface-light: #ffffff;
+      --page-bg: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0284c7;
+      --cyan: #38bdf8;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Tahoma, Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #38bdf8; }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--cyan); color: #0f172a; }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 58%, #090d16 100%);
+      color: #fff;
+      padding: 58px 20px 64px;
+      border-bottom: 4px solid var(--cyan);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 150, 105, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #2563eb; color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.16); }
+
+    /* Hero Stats Panel */
+    .hero-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .stat-lbl { font-size: 0.74rem; color: #94a3b8; margin-top: 4px; font-weight: 600; }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 42px 20px;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      color: var(--text);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+      max-width: 720px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11);
+      border-color: #93c5fd;
+    }
+    .project-banner {
+      padding: 16px 20px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner-metro { background: linear-gradient(135deg, #0f172a, #0369a1); }
+    .banner-msa { background: linear-gradient(135deg, #1e1b4b, #4338ca); }
+    .banner-aql { background: linear-gradient(135deg, #0f172a, #1d4ed8); }
+    .banner-lbe { background: linear-gradient(135deg, #064e3b, #059669); }
+
+    .project-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.6);
+      color: #d1fae5;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .project-desc {
+      font-size: 0.87rem;
+      color: #475569;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .project-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: #334155;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .project-features li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+    .project-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-launch {
+      width: 100%;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .btn-launch:hover { background: var(--primary); }
+
+    /* Mindset & Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .skill-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .skill-list li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* Problem Hunter Banner */
+    .mindset-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .mindset-box { grid-template-columns: 1fr; } }
+    .mindset-box h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; color: #7dd3fc; }
+    .mindset-box p { font-size: 0.9rem; color: #e2e8f0; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-light { background: #e2e8f0; color: #0f172a; }
+    .btn-light:hover { background: #cbd5e1; }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media print {
+      .navbar, .no-print { display: none !important; }
+      .hero { padding: 24px; }
+      body { background: #fff; }
+      .project-card, .skill-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <span class="nav-avatar">BK</span>
+        <span>BOUDRAA KHALID</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects" data-i18n="navProjects">Applications Live</a>
+        <a href="#skills" data-i18n="navSkills">Compétences &amp; Normes</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" id="btnLang_fr" type="button" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" id="btnLang_en" type="button" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btnLang_ar" type="button" onclick="setLang('ar')">العربية</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="statusPill">Disponible — Stage PFE / Opportunité Industrie Automobile (Qualité &amp; Métrologie)</span>
+        </div>
+        <h1>BOUDRAA Khalid</h1>
+        <div class="hero-role" data-i18n="heroRole">Master 2 — Ingénierie de la Métrologie et de la Qualité • Orienté Secteur Automobile</div>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Passionné par la qualité industrielle, la métrologie et la digitalisation des processus terrain. J'applique une approche « Problem Hunter » pour transformer les irritants quotidiens des ateliers et laboratoires en outils numériques conformes aux standards IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012 et ISO/IEC 17025.
+        </p>
+        <div class="hero-actions no-print">
+          <a class="btn btn-primary" href="#projects" data-i18n="btnExplore">Découvrir mes 4 Outils Live</a>
+          <a class="btn btn-outline-light" href="https://github.com/khli999" target="_blank" rel="noopener">GitHub (@khli999)</a>
+          <button class="btn btn-outline-light" type="button" onclick="window.print()" data-i18n="btnPrint">Exporter / Imprimer</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title" data-i18n="heroCardTitle">Profil Technique &amp; Impact Digital</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-lbl" data-i18n="stat1">Applications Web Déployées</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">IATF</div>
+            <div class="stat-lbl" data-i18n="stat2">Core Tools &amp; ISO 10012 / 17025</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-lbl" data-i18n="stat3">Langues (FR / EN / AR)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl" data-i18n="stat4">Orienté Terrain &amp; Audit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Section -->
+  <section class="container" id="projects">
+    <div class="section-head">
+      <div class="section-kicker" data-i18n="secProjKicker">Portfolio Industriel Interactif</div>
+      <h2 class="section-title" data-i18n="secProjTitle">Mes 4 Solutions Digitales — Qualité &amp; Métrologie</h2>
+      <p class="section-sub" data-i18n="secProjSub">
+        Chaque application est fonctionnelle en ligne, conçue pour éliminer les erreurs de calcul manuel, accélérer les décisions terrain et garantir la conformité lors des audits.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: MSA Gage R&R Analyzer Pro -->
+      <article class="project-card">
+        <div class="project-banner banner-msa">
+          <span class="project-num">APP 01 • AIAG MSA</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p1Title">MSA Gage R&amp;R Analyzer Pro</h3>
+          <p class="project-desc" data-i18n="p1Desc">
+            Plateforme d'analyse de capabilité des systèmes de mesure (Répétabilité &amp; Reproductibilité) selon le référentiel AIAG MSA 4ème édition, indispensable pour les qualifications PPAP / IATF 16949.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">IATF 16949</span>
+            <span class="tag">AIAG MSA 4th Ed.</span>
+            <span class="tag">Gage R&amp;R</span>
+            <span class="tag">ndc / %GRR</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p1f1">Calcul automatique EV, AV, GRR, %Tolerance et ndc</li>
+            <li data-i18n="p1f2">Graphiques de contrôle et diagnostic d'acceptabilité</li>
+            <li data-i18n="p1f3">Interface multilingue et rapport prêt pour validation qualité</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://msa-analyzer-pro.netlify.app/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: QualiFlow AQL & 8D -->
+      <article class="project-card">
+        <div class="project-banner banner-aql">
+          <span class="project-num">APP 02 • QUALITÉ AUTO</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p2Title">QualiFlow — Contrôle AQL &amp; Résolution 8D</h3>
+          <p class="project-desc" data-i18n="p2Desc">
+            Système intégré reliant le contrôle par échantillonnage (ISO 2859-1) au workflow de résolution de problèmes 8D (IATF 16949 § 10.2.3) : un lot rejeté génère automatiquement son rapport 8D.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO 2859-1</span>
+            <span class="tag">IATF 16949 §10.2.3</span>
+            <span class="tag">8D / Ishikawa 5M</span>
+            <span class="tag">Dual 5 Whys</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p2f1">Tables ISO 2859-1 exactes (règle des flèches + AQL 0 critique)</li>
+            <li data-i18n="p2f2">Diagramme d'Ishikawa SVG dynamique + 5 Pourquoi (Occ. / Non-Dét.)</li>
+            <li data-i18n="p2f3">Tableau de bord KPIs (PPM, Pareto 80/20) &amp; export Excel/PDF</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/qualiflow-aql-8d/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3: MetroFlow Parc Métrologique & EMT -->
+      <article class="project-card">
+        <div class="project-banner banner-metro">
+          <span class="project-num">APP 03 • MÉTROLOGIE</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p3Title">MetroFlow — Parc Métrologique &amp; EMT</h3>
+          <p class="project-desc" data-i18n="p3Desc">
+            Gestion complète du parc d'équipements de mesure (ISO 10012), déclaration de conformité avec incertitude (ISO 14253-1 / ILAC-G8) et optimisation des périodicités d'étalonnage via OPPERET.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO 10012</span>
+            <span class="tag">ISO 14253-1 / GUM</span>
+            <span class="tag">OPPERET FD X 07-014</span>
+            <span class="tag">TUR / EMT</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p3f1">Alertes d'échéance, plan de charge 12 mois &amp; Fiches de Vie</li>
+            <li data-i18n="p3f2">Vérification |E| + U ≤ EMT, ratio TUR et graphique SVG</li>
+            <li data-i18n="p3f3">Calculateur OPPERET (8 critères) avec justification d'audit</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/MetroFlow-Parc-M-trologique-EMT/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4: LBE Supplier Evaluation Dashboard -->
+      <article class="project-card">
+        <div class="project-banner banner-lbe">
+          <span class="project-num">APP 04 • ISO/IEC 17025</span>
+          <span class="live-badge">● LIVE DEMO</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title" data-i18n="p4Title">LBE — Tableau de Bord Évaluation Fournisseurs</h3>
+          <p class="project-desc" data-i18n="p4Desc">
+            Outil de pilotage et de notation multi-critères des prestataires et fournisseurs d'un laboratoire (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) avec classement automatique A/B/C et fiches individuelles.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">ISO/IEC 17025</span>
+            <span class="tag">Scoring A/B/C</span>
+            <span class="tag">Pareto 80/20</span>
+            <span class="tag">Import/Export Excel</span>
+          </div>
+          <ul class="project-features">
+            <li data-i18n="p4f1">Scoring pondéré (Conformité, OTD, CoA/FDS, Réclamations)</li>
+            <li data-i18n="p4f2">4 graphiques interactifs + fiches fournisseurs individuelles</li>
+            <li data-i18n="p4f3">Suivi des réceptions, non-conformités et rapport PDF d'audit</li>
+          </ul>
+          <div class="project-footer">
+            <a class="btn-launch" href="https://khli999.github.io/my-new-site/" target="_blank" rel="noopener" data-i18n="btnOpenApp">Ouvrir l'application ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Problem Hunter Mindset -->
+  <section class="container" style="padding-top:0;">
+    <div class="mindset-box">
+      <div>
+        <h3 data-i18n="mindTitle">Approche « Problem Hunter » &amp; Digitalisation Terrain</h3>
+        <p data-i18n="mindDesc">
+          Plutôt que d'attendre l'incident client ou la non-conformité d'audit, j'observe les frictions réelles sur le Gemba (tableaux papier AQL, fichiers Excel dispersés, suivi manuel des étalonnages) pour concevoir des outils simples, fiables et immédiatement exploitables par les techniciens et ingénieurs.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar" data-i18n="pil1">1. Observation Gemba</div>
+        <div class="pillar" data-i18n="pil2">2. Rigueur Normative</div>
+        <div class="pillar" data-i18n="pil3">3. Analyse Cause Racine</div>
+        <div class="pillar" data-i18n="pil4">4. Poka-Yoke Digital</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Standards Section -->
+  <section class="container" id="skills" style="padding-top:10px;">
+    <div class="section-head">
+      <div class="section-kicker" data-i18n="secSkillKicker">Socle de Compétences</div>
+      <h2 class="section-title" data-i18n="secSkillTitle">Expertise Métrologie, Qualité Automobile &amp; Outils Digitaux</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3 data-i18n="sk1Title">Qualité Automobile &amp; Core Tools</h3>
+        <ul class="skill-list">
+          <li>IATF 16949:2016 &amp; ISO 9001:2015</li>
+          <li>AIAG Core Tools : MSA, SPC, AMDEC, PPAP, APQP</li>
+          <li>Résolution de problèmes : 8D, QRQC, Ishikawa, 5 Whys</li>
+          <li>Contrôle par échantillonnage ISO 2859-1 (AQL)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk2Title">Ingénierie de la Métrologie</h3>
+        <ul class="skill-list">
+          <li>ISO 10012 &amp; ISO/IEC 17025:2017</li>
+          <li>Calcul d'incertitudes (GUM) &amp; EMT (ISO 14253-1)</li>
+          <li>Gestion de parc, capabilité (TUR) &amp; Fiches de vie</li>
+          <li>Optimisation périodicité OPPERET (FD X 07-014)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk3Title">Amélioration Continue &amp; Audit</h3>
+        <ul class="skill-list">
+          <li>Lean Manufacturing, 5S, Poka-Yoke, Pareto 80/20</li>
+          <li>Évaluation &amp; développement fournisseurs (A/B/C)</li>
+          <li>Gestion des non-conformités &amp; actions CAPA</li>
+          <li>Indicateurs KPIs (PPM, OTD, Cpk, Taux de conformité)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="sk4Title">Digitalisation &amp; Outils Data</h3>
+        <ul class="skill-list">
+          <li>Développement d'outils Web Qualité (HTML/CSS/JS)</li>
+          <li>Tableaux de bord interactifs (Chart.js, SVG, Excel)</li>
+          <li>Automatisation de rapports PDF &amp; fichiers .xlsx</li>
+          <li>Déploiement Cloud (GitHub Pages, Netlify)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container" id="contact" style="padding-top:10px;">
+    <div class="contact-card">
+      <div>
+        <div class="section-kicker" data-i18n="contactKicker">Collaborons Ensemble</div>
+        <h2 class="section-title" style="font-size:1.35rem;" data-i18n="contactTitle">À la recherche d'un Stage PFE ou d'un poste en Qualité / Métrologie Automobile</h2>
+        <p class="section-sub" data-i18n="contactSub">
+          N'hésitez pas à tester mes applications ci-dessus et à me contacter pour échanger sur vos enjeux qualité, métrologie ou digitalisation atelier.
+        </p>
+      </div>
+      <div class="contact-links no-print">
+        <a class="btn btn-primary" href="https://github.com/khli999" target="_blank" rel="noopener">GitHub (@khli999)</a>
+        <!-- Remplacez l'email et le lien LinkedIn ci-dessous par vos coordonnées réelles -->
+        <a class="btn btn-dark" href="mailto:votre.email@exemple.com" data-i18n="btnEmail">Envoyer un Email</a>
+        <a class="btn btn-light" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>BOUDRAA Khalid</strong> • Master 2 Ingénierie de la Métrologie et de la Qualité • <span data-i18n="footerNote">Portfolio Industriel — Qualité Automobile &amp; Métrologie</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      fr: {
+        dir: 'ltr',
+        navProjects: 'Applications Live', navSkills: 'Compétences & Normes', navContact: 'Contact',
+        statusPill: 'Disponible — Stage PFE / Opportunité Industrie Automobile (Qualité & Métrologie)',
+        heroRole: 'Master 2 — Ingénierie de la Métrologie et de la Qualité • Orienté Secteur Automobile',
+        heroDesc: "Passionné par la qualité industrielle, la métrologie et la digitalisation des processus terrain. J'applique une approche « Problem Hunter » pour transformer les irritants quotidiens des ateliers et laboratoires en outils numériques conformes aux standards IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012 et ISO/IEC 17025.",
+        btnExplore: 'Découvrir mes 4 Outils Live', btnPrint: 'Exporter / Imprimer',
+        heroCardTitle: 'Profil Technique & Impact Digital',
+        stat1: 'Applications Web Déployées', stat2: 'Core Tools & ISO 10012 / 17025',
+        stat3: 'Langues (FR / EN / AR)', stat4: 'Orienté Terrain & Audit',
+        secProjKicker: 'Portfolio Industriel Interactif',
+        secProjTitle: 'Mes 4 Solutions Digitales — Qualité & Métrologie',
+        secProjSub: "Chaque application est fonctionnelle en ligne, conçue pour éliminer les erreurs de calcul manuel, accélérer les décisions terrain et garantir la conformité lors des audits.",
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: "Plateforme d'analyse de capabilité des systèmes de mesure (Répétabilité & Reproductibilité) selon le référentiel AIAG MSA 4ème édition, indispensable pour les qualifications PPAP / IATF 16949.",
+        p1f1: 'Calcul automatique EV, AV, GRR, %Tolerance et ndc',
+        p1f2: "Graphiques de contrôle et diagnostic d'acceptabilité",
+        p1f3: 'Interface multilingue et rapport prêt pour validation qualité',
+        p2Title: 'QualiFlow — Contrôle AQL & Résolution 8D',
+        p2Desc: "Système intégré reliant le contrôle par échantillonnage (ISO 2859-1) au workflow de résolution de problèmes 8D (IATF 16949 § 10.2.3) : un lot rejeté génère automatiquement son rapport 8D.",
+        p2f1: 'Tables ISO 2859-1 exactes (règle des flèches + AQL 0 critique)',
+        p2f2: "Diagramme d'Ishikawa SVG dynamique + 5 Pourquoi (Occ. / Non-Dét.)",
+        p2f3: 'Tableau de bord KPIs (PPM, Pareto 80/20) & export Excel/PDF',
+        p3Title: 'MetroFlow — Parc Métrologique & EMT',
+        p3Desc: "Gestion complète du parc d'équipements de mesure (ISO 10012), déclaration de conformité avec incertitude (ISO 14253-1 / ILAC-G8) et optimisation des périodicités d'étalonnage via OPPERET.",
+        p3f1: "Alertes d'échéance, plan de charge 12 mois & Fiches de Vie",
+        p3f2: 'Vérification |E| + U ≤ EMT, ratio TUR et graphique SVG',
+        p3f3: "Calculateur OPPERET (8 critères) avec justification d'audit",
+        p4Title: 'LBE — Tableau de Bord Évaluation Fournisseurs',
+        p4Desc: "Outil de pilotage et de notation multi-critères des prestataires et fournisseurs d'un laboratoire (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) avec classement automatique A/B/C et fiches individuelles.",
+        p4f1: 'Scoring pondéré (Conformité, OTD, CoA/FDS, Réclamations)',
+        p4f2: '4 graphiques interactifs + fiches fournisseurs individuelles',
+        p4f3: "Suivi des réceptions, non-conformités et rapport PDF d'audit",
+        btnOpenApp: "Ouvrir l'application ↗",
+        mindTitle: 'Approche « Problem Hunter » & Digitalisation Terrain',
+        mindDesc: "Plutôt que d'attendre l'incident client ou la non-conformité d'audit, j'observe les frictions réelles sur le Gemba (tableaux papier AQL, fichiers Excel dispersés, suivi manuel des étalonnages) pour concevoir des outils simples, fiables et immédiatement exploitables par les techniciens et ingénieurs.",
+        pil1: '1. Observation Gemba', pil2: '2. Rigueur Normative', pil3: '3. Analyse Cause Racine', pil4: '4. Poka-Yoke Digital',
+        secSkillKicker: 'Socle de Compétences',
+        secSkillTitle: 'Expertise Métrologie, Qualité Automobile & Outils Digitaux',
+        sk1Title: 'Qualité Automobile & Core Tools', sk2Title: 'Ingénierie de la Métrologie',
+        sk3Title: 'Amélioration Continue & Audit', sk4Title: 'Digitalisation & Outils Data',
+        contactKicker: 'Collaborons Ensemble',
+        contactTitle: "À la recherche d'un Stage PFE ou d'un poste en Qualité / Métrologie Automobile",
+        contactSub: "N'hésitez pas à tester mes applications ci-dessus et à me contacter pour échanger sur vos enjeux qualité, métrologie ou digitalisation atelier.",
+        btnEmail: 'Envoyer un Email',
+        footerNote: 'Portfolio Industriel — Qualité Automobile & Métrologie'
+      },
+      en: {
+        dir: 'ltr',
+        navProjects: 'Live Apps', navSkills: 'Skills & Standards', navContact: 'Contact',
+        statusPill: 'Open to Opportunities — Final-Year Internship / Automotive Quality & Metrology',
+        heroRole: 'M.Sc. Student (Year 2) — Metrology & Quality Engineering • Automotive Industry Focus',
+        heroDesc: 'Passionate about industrial quality, metrology, and shop-floor digitalization. I apply a "Problem Hunter" mindset to turn recurring plant and lab bottlenecks into practical web tools compliant with IATF 16949, AIAG MSA, ISO 2859-1, ISO 10012, and ISO/IEC 17025.',
+        btnExplore: 'Explore My 4 Live Tools', btnPrint: 'Export / Print',
+        heroCardTitle: 'Technical Profile & Digital Impact',
+        stat1: 'Deployed Web Applications', stat2: 'Core Tools & ISO 10012 / 17025',
+        stat3: 'Languages (FR / EN / AR)', stat4: 'Shop-Floor & Audit Ready',
+        secProjKicker: 'Interactive Industrial Portfolio',
+        secProjTitle: 'My 4 Digital Solutions — Quality & Metrology',
+        secProjSub: 'Each application is live and ready to test, engineered to eliminate manual calculation errors, speed up shop-floor decisions, and ensure audit readiness.',
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: 'Measurement Systems Analysis (Repeatability & Reproducibility) platform aligned with AIAG MSA 4th Edition, essential for PPAP and IATF 16949 qualifications.',
+        p1f1: 'Automatic EV, AV, GRR, %Tolerance, and ndc calculation',
+        p1f2: 'Control charts and statistical acceptability verdict',
+        p1f3: 'Multilingual interface with audit-ready sign-off report',
+        p2Title: 'QualiFlow — AQL Inspection & 8D Problem Solving',
+        p2Desc: 'Integrated workflow connecting ISO 2859-1 sampling inspection with IATF 16949 § 10.2.3 8D problem solving: a rejected lot auto-generates a pre-filled 8D report.',
+        p2f1: 'Exact ISO 2859-1 tables (arrow rule + AQL 0 for criticals)',
+        p2f2: 'Live SVG Ishikawa 5M diagram + Dual 5 Whys (Occ. / Non-Det.)',
+        p2f3: 'Quality KPIs dashboard (PPM, 80/20 Pareto) & Excel/PDF export',
+        p3Title: 'MetroFlow — Metrology Park & MPE Verification',
+        p3Desc: 'End-to-end measuring equipment management (ISO 10012), conformity assessment with uncertainty (ISO 14253-1 / ILAC-G8), and OPPERET calibration interval optimization.',
+        p3f1: 'Calibration due alerts, 12-month workload & Equipment Life Cards',
+        p3f2: '|E| + U ≤ MPE compliance check, TUR ratio & SVG guard-band chart',
+        p3f3: 'OPPERET (FD X 07-014) 8-criteria calculator with audit justification',
+        p4Title: 'LBE — Laboratory Supplier Evaluation Dashboard',
+        p4Desc: 'Multi-criteria supplier scoring and monitoring platform for testing laboratories (ISO/IEC 17025 § 6.6 / § 7.10 / § 8.5) with automated A/B/C rating and scorecards.',
+        p4f1: 'Weighted scoring (Conformity, OTD, CoA/SDS, Claims)',
+        p4f2: '4 interactive charts + individual supplier scorecards',
+        p4f3: 'Incoming inspection log, non-conformities & PDF audit report',
+        btnOpenApp: 'Launch Live App ↗',
+        mindTitle: '"Problem Hunter" Mindset & Shop-Floor Digitalization',
+        mindDesc: 'Instead of waiting for customer complaints or audit findings, I hunt down hidden friction on the Gemba (paper AQL tables, scattered spreadsheets, manual calibration tracking) and build reliable, standards-compliant digital tools.',
+        pil1: '1. Gemba Observation', pil2: '2. Normative Rigor', pil3: '3. Root Cause Focus', pil4: '4. Digital Poka-Yoke',
+        secSkillKicker: 'Core Competencies',
+        secSkillTitle: 'Metrology, Automotive Quality & Digital Engineering',
+        sk1Title: 'Automotive Quality & Core Tools', sk2Title: 'Metrology Engineering',
+        sk3Title: 'Continuous Improvement & Audit', sk4Title: 'Digitalization & Data Tools',
+        contactKicker: "Let's Connect",
+        contactTitle: 'Seeking a Final-Year Internship (PFE) or Role in Automotive Quality & Metrology',
+        contactSub: 'Feel free to test the live tools above and reach out to discuss quality assurance, metrology, or shop-floor digitalization.',
+        btnEmail: 'Send an Email',
+        footerNote: 'Industrial Portfolio — Automotive Quality & Metrology'
+      },
+      ar: {
+        dir: 'rtl',
+        navProjects: 'الأدوات المباشرة', navSkills: 'الكفاءات والمعايير', navContact: 'تواصل معي',
+        statusPill: 'متاح — تدريب نهاية الدراسة (PFE) أو فرصة عمل في قطاع السيارات (الجودة والمترولوجيا)',
+        heroRole: 'طالب ماستر السنة الثانية — هندسة المترولوجيا والجودة • موجه لقطاع صناعة السيارات',
+        heroDesc: 'شغوف بالجودة الصناعية، المترولوجيا، ورقمنة العمليات الميدانية. أعتمد عقلية «صياد المشاكل» لتحويل الصعوبات اليومية في المصانع والمختبرات إلى أدوات رقمية عملية ومطابقة للمعايير الدولية IATF 16949 و AIAG MSA و ISO 2859-1 و ISO 10012 و ISO/IEC 17025.',
+        btnExplore: 'تصفح أدواتي الأربعة مباشرة', btnPrint: 'طباعة / PDF',
+        heroCardTitle: 'الملف التقني والأثر الرقمي',
+        stat1: 'تطبيقات ويب منشورة ومباشرة', stat2: 'معايير السيارات والمترولوجيا',
+        stat3: 'لغات (العربية / FR / EN)', stat4: 'جاهز للميدان والتدقيق',
+        secProjKicker: 'معرض أعمال صناعي تفاعلي',
+        secProjTitle: 'حلولي الرقمية الأربعة — الجودة والمترولوجيا',
+        secProjSub: 'كل تطبيق يعمل مباشرة عبر الإنترنت، ومصمم لتفادي أخطاء الحساب اليدوي، تسريع اتخاذ القرار في الميدان، وضمان المطابقة التامة أثناء التدقيق.',
+        p1Title: 'MSA Gage R&R Analyzer Pro',
+        p1Desc: 'منصة تحليل قدرة أنظمة القياس (التكرارية وإعادة الإنتاج) وفق مرجع AIAG MSA الطبعة الرابعة، أداة أساسية لتأهيل وسائل القياس في قطاع السيارات (PPAP / IATF 16949).',
+        p1f1: 'حساب تلقائي لمؤشرات EV و AV و GRR و %Tolerance و ndc',
+        p1f2: 'رسوم بيانية للمراقبة وتشخيص فوري لقبول نظام القياس',
+        p1f3: 'واجهة متعددة اللغات وتقرير جاهز للمصادقة والتدقيق',
+        p2Title: 'QualiFlow — فحص العينات AQL وحل المشاكل 8D',
+        p2Desc: 'نظام متكامل يربط فحص العينات (ISO 2859-1) بمنهجية حل المشاكل 8D (IATF 16949 § 10.2.3): عند رفض أي دفعة يتم فتح وتعبئة تقرير 8D تلقائياً.',
+        p2f1: 'جداول ISO 2859-1 الدقيقة (قاعدة الأسهم + AQL 0 للعيوب الحرجة)',
+        p2f2: 'مخطط إيشيكاوا 5M تلقائي + 5 لماذا مزدوجة (الحدوث وعدم الاكتشاف)',
+        p2f3: 'لوحة مؤشرات (PPM وباريتو 80/20) وتصدير Excel و PDF',
+        p3Title: 'MetroFlow — تدبير حظيرة القياس والتحقق من EMT',
+        p3Desc: 'إدارة شاملة لأجهزة القياس (ISO 10012)، التحقق من المطابقة مع الارتياب (ISO 14253-1 / ILAC-G8)، وتحسين دورية المعايرة بمنهجية OPPERET.',
+        p3f1: 'تنبيهات مواعيد المعايرة، خطة العمل السنوية وبطاقة حياة الجهاز',
+        p3f2: 'التحقق من |E| + U ≤ EMT وحساب نسبة TUR ورسم بياني SVG',
+        p3f3: 'حاسبة OPPERET (8 معايير) مع نص تبريري جاهز للتدقيق',
+        p4Title: 'LBE — لوحة قيادة تقييم الموردين للمختبرات',
+        p4Desc: 'نظام رقمي لتقييم ومراقبة موردي المختبرات وفق معيار ISO/IEC 17025 (§ 6.6 / § 7.10 / § 8.5) مع تصنيف تلقائي A/B/C وبطاقات تقييم فردية.',
+        p4f1: 'تنقيط موزون (المطابقة، احترام الآجال OTD، الوثائق، الشكايات)',
+        p4f2: '4 رسوم بيانية تفاعلية + بطاقة تقييم خاصة بكل مورد',
+        p4f3: 'سجل الاستلامات وعدم المطابقة مع استيراد/تصدير Excel و PDF',
+        btnOpenApp: 'فتح التطبيق مباشرة ↗',
+        mindTitle: 'عقلية «صياد المشاكل» ورقمنة الميدان الصناعي',
+        mindDesc: 'بدل انتظار وقوع شكاية زبون أو ملاحظة مدقق، أبحث عن نقاط الاحتكاك الحقيقية في الميدان (جداول AQL الورقية، ملفات Excel المبعثرة، تتبع المعايرة اليدوي) وأحولها إلى أدوات رقمية موثوقة يسهل على التقنيين والمهندسين العمل بها يومياً.',
+        pil1: '1. الملاحظة الميدانية (Gemba)', pil2: '2. الصرامة المعيارية (ISO/IATF)', pil3: '3. البحث عن السبب الجذري', pil4: '4. حلول Poka-Yoke رقمية',
+        secSkillKicker: 'قاعدة الكفاءات',
+        secSkillTitle: 'الخبرة في المترولوجيا، جودة السيارات والأدوات الرقمية',
+        sk1Title: 'جودة السيارات و Core Tools', sk2Title: 'هندسة المترولوجيا',
+        sk3Title: 'التحسين المستمر والتدقيق', sk4Title: 'الرقمنة وأدوات البيانات',
+        contactKicker: 'لنتواصل',
+        contactTitle: 'أبحث عن تدريب نهاية الدراسة (PFE) أو فرصة عمل في الجودة والمترولوجيا بقطاع السيارات',
+        contactSub: 'يمكنكم تجربة الأدوات الأربعة مباشرة أعلاه، والتواصل معي لمناقشة تحديات الجودة، المترولوجيا، أو رقمنة الورشات.',
+        btnEmail: 'إرسال بريد إلكتروني',
+        footerNote: 'بورتفوليو صناعي — جودة السيارات والمترولوجيا'
+      }
+    };
+
+    function setLang(lang) {
+      const tr = I18N[lang] || I18N.fr;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = tr.dir;
+      ['fr', 'en', 'ar'].forEach(c => {
+        document.getElementById('btnLang_' + c).classList.toggle('active', c === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (tr[key]) el.textContent = tr[key];
+      });
+    }
+  </script>
+</body>
+</html>
